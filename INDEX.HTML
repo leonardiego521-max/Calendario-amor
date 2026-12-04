@@ -1,0 +1,3885 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Crónicas de Invierno Eterno • Calendario de Adviento Gótico Victoriano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #060406;
+      --bg-velvet: #14070c;
+      --bg-card: #1a0910;
+      --crimson-deep: #420511;
+      --crimson: #8b0d24;
+      --crimson-bright: #c91838;
+      --gold: #c5a059;
+      --gold-light: #e6c785;
+      --gold-dim: rgba(197, 160, 89, 0.32);
+      --parchment: #f2e6cf;
+      --parchment-edge: #d8c29d;
+      --text-main: #f4eaee;
+      --text-muted: #b097a1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(ellipse at 50% -10%, rgba(139, 13, 36, 0.32) 0%, transparent 62%),
+        radial-gradient(circle at 12% 45%, rgba(66, 5, 17, 0.35) 0%, transparent 48%),
+        radial-gradient(circle at 88% 75%, rgba(66, 5, 17, 0.35) 0%, transparent 48%),
+        repeating-linear-gradient(45deg, rgba(197, 160, 89, 0.015) 0px, rgba(197, 160, 89, 0.015) 1px, transparent 1px, transparent 14px);
+      color: var(--text-main);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    h1, h2, h3, .gothic-font {
+      font-family: 'Cinzel Decorative', serif;
+      letter-spacing: 0.06em;
+    }
+
+    .blackletter {
+      font-family: 'UnifrakturMaguntia', 'Cinzel Decorative', serif;
+    }
+
+    /* Partículas atmosféricas de pétalos carmesí y polvo de oro */
+    #particlesCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Barra de navegación victoriana */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: linear-gradient(180deg, rgba(8, 4, 7, 0.97) 0%, rgba(16, 7, 11, 0.94) 100%);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-dim);
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.88), inset 0 -1px 0 rgba(230, 199, 133, 0.15);
+      padding: 11px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-crest {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: radial-gradient(circle at 35% 30%, #63091a, #090406);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(139, 13, 36, 0.65), inset 0 0 10px rgba(197, 160, 89, 0.35);
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .brand-crest:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 22px rgba(230, 199, 133, 0.45), inset 0 0 12px rgba(201, 24, 56, 0.5);
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* Acceso discreto bajo el header */
+    .secret-gate-bar {
+      display: none;
+      position: sticky;
+      top: 66px;
+      z-index: 44;
+      justify-content: center;
+      padding: 6px 14px;
+      background: rgba(8, 3, 6, 0.88);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.16);
+      backdrop-filter: blur(8px);
+    }
+
+    .secret-gate-bar.open {
+      display: flex;
+    }
+
+    .secret-gate-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(20, 8, 13, 0.95);
+      border: 1px solid rgba(197, 160, 89, 0.28);
+      border-radius: 4px;
+      padding: 4px 10px;
+    }
+
+    .secret-gate-input {
+      background: transparent;
+      border: none;
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      width: 120px;
+      outline: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    #btnPreview, #btnCustomize {
+      display: none;
+    }
+
+    #btnPreview.unlocked-admin, #btnCustomize.unlocked-admin {
+      display: inline-flex;
+    }
+
+    .btn-victorian {
+      position: relative;
+      background: linear-gradient(180deg, #210a13 0%, #0e0508 100%);
+      color: var(--gold-light);
+      border: 1px solid var(--gold-dim);
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: inset 0 0 0 1px rgba(197, 160, 89, 0.08), 0 3px 10px rgba(0, 0, 0, 0.6);
+      transition: all 0.25s ease;
+    }
+
+    .btn-victorian:hover, .btn-victorian:active {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 15px rgba(197, 160, 89, 0.32), inset 0 0 10px rgba(139, 13, 36, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-victorian.active {
+      background: linear-gradient(180deg, var(--crimson) 0%, var(--crimson-deep) 100%);
+      border-color: var(--gold-light);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(201, 24, 56, 0.55);
+    }
+
+    .btn-crimson {
+      background: linear-gradient(180deg, #a6112d 0%, #4d0614 100%);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 11px 24px;
+      border-radius: 5px;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 22px rgba(139, 13, 36, 0.55), inset 0 0 0 1px rgba(230, 199, 133, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .btn-crimson:hover {
+      transform: translateY(-2px);
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(201, 24, 56, 0.78), 0 0 16px rgba(197, 160, 89, 0.4);
+    }
+
+    .ui-icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.6;
+      flex-shrink: 0;
+    }
+
+    /* Contenedor Principal */
+    .container {
+      position: relative;
+      z-index: 5;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 16px 80px;
+    }
+
+    /* Cabecera Hero con filigranas victorianas en las 4 esquinas */
+    .hero {
+      position: relative;
+      text-align: center;
+      margin-bottom: 42px;
+      padding: 38px 28px;
+      border: 1px solid var(--gold-dim);
+      border-radius: 6px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(139, 13, 36, 0.28) 0%, transparent 70%),
+        linear-gradient(180deg, rgba(22, 9, 15, 0.92) 0%, rgba(9, 4, 7, 0.96) 100%);
+      box-shadow:
+        inset 0 0 50px rgba(66, 5, 17, 0.45),
+        inset 0 0 0 4px rgba(10, 5, 8, 0.85),
+        inset 0 0 0 5px rgba(197, 160, 89, 0.22),
+        0 18px 45px rgba(0, 0, 0, 0.85);
+    }
+
+    .corner-ornament {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      color: var(--gold);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .corner-tl { top: 8px; left: 8px; }
+    .corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .corner-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+    .hero-emblem {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 10px;
+      color: var(--gold-light);
+      filter: drop-shadow(0 0 12px rgba(201, 24, 56, 0.6));
+    }
+
+    .hero-subtitle {
+      color: var(--crimson-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4.6vw, 3rem);
+      color: var(--gold-light);
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.95), 0 0 24px rgba(197, 160, 89, 0.3);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .divider-ornament {
+      width: 240px;
+      max-width: 80%;
+      height: 22px;
+      margin: 10px auto 14px;
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 1.16rem;
+      font-style: italic;
+    }
+
+    /* Cuadrícula de 25 Puertas Góticas Ojivales */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(162px, 1fr));
+      gap: 20px;
+    }
+
+    @media (min-width: 840px) {
+      .calendar-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 22px;
+      }
+    }
+
+    .day-arch {
+      position: relative;
+      background: linear-gradient(175deg, #1f0a13 0%, #0b0407 100%);
+      border: 1px solid var(--gold-dim);
+      border-radius: 95px 95px 8px 8px;
+      padding: 26px 14px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.78), inset 0 0 24px rgba(66, 5, 17, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 225px;
+      overflow: hidden;
+    }
+
+    .arch-tracery {
+      position: absolute;
+      inset: 5px;
+      width: calc(100% - 10px);
+      height: calc(100% - 10px);
+      pointer-events: none;
+      color: rgba(197, 160, 89, 0.28);
+      transition: color 0.3s ease;
+    }
+
+    .day-arch.unlocked {
+      border-color: var(--gold);
+      background:
+        radial-gradient(circle at 50% 25%, rgba(139, 13, 36, 0.34) 0%, transparent 72%),
+        linear-gradient(175deg, #290b17 0%, #0f0509 100%);
+    }
+
+    .day-arch.unlocked .arch-tracery {
+      color: rgba(230, 199, 133, 0.5);
+    }
+
+    .day-arch.unlocked:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        0 16px 34px rgba(139, 13, 36, 0.52),
+        0 0 18px rgba(197, 160, 89, 0.35),
+        inset 0 0 28px rgba(201, 24, 56, 0.3);
+    }
+
+    .day-arch.completed {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 22px rgba(197, 160, 89, 0.3), inset 0 0 20px rgba(197, 160, 89, 0.14);
+    }
+
+    .day-arch.locked {
+      opacity: 0.68;
+    }
+
+    .day-arch.locked:hover {
+      border-color: var(--crimson);
+      opacity: 0.85;
+    }
+
+    .day-arch.grand-day {
+      border-width: 2px;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(201, 24, 56, 0.42) 0%, transparent 75%),
+        linear-gradient(175deg, #3b0817 0%, #120408 100%);
+    }
+
+    .day-number {
+      position: relative;
+      z-index: 2;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      line-height: 1;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+    }
+
+    .day-emblem-wrap {
+      position: relative;
+      z-index: 2;
+      width: 48px;
+      height: 48px;
+      margin: 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.9));
+    }
+
+    .day-arch.locked .day-emblem-wrap {
+      color: #8c6d76;
+    }
+
+    .day-label {
+      position: relative;
+      z-index: 2;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.25;
+      padding: 0 4px;
+    }
+
+    .day-status {
+      position: relative;
+      z-index: 2;
+      margin-top: 8px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 3px 10px;
+      border-radius: 3px;
+      background: rgba(8, 3, 6, 0.78);
+      color: var(--gold);
+      border: 1px solid rgba(197, 160, 89, 0.32);
+    }
+
+    .day-arch.completed .day-status {
+      background: rgba(139, 13, 36, 0.55);
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+
+    /* Modales Victorianos */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 1, 3, 0.93);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(139, 13, 36, 0.25) 0%, transparent 65%),
+        linear-gradient(180deg, #190910 0%, #0b0407 100%);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 28px 24px;
+      box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.96),
+        0 0 35px rgba(139, 13, 36, 0.42),
+        inset 0 0 0 4px rgba(10, 4, 7, 0.9),
+        inset 0 0 0 5px rgba(197, 160, 89, 0.25);
+      animation: modalFadeIn 0.35s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      z-index: 15;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: #18070e;
+      color: var(--gold-light);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-close:hover {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    /* Escenario del Ritual / Minijuego */
+    .game-stage {
+      margin: 20px 0;
+      padding: 24px 18px;
+      border-radius: 6px;
+      border: 1px solid var(--gold-dim);
+      background:
+        radial-gradient(circle at center, rgba(92, 9, 25, 0.36), rgba(7, 3, 5, 0.94));
+      box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.85);
+      text-align: center;
+    }
+
+    .game-instruction {
+      color: var(--gold-light);
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    .ritual-whisper {
+      min-height: 28px;
+      margin: 10px auto 14px;
+      max-width: 540px;
+      color: #f3d79b;
+      font-size: 1.05rem;
+      font-style: italic;
+      letter-spacing: 0.03em;
+    }
+
+    /* Contenido Revelado: Pergamino Envejecido */
+    .revealed-content {
+      display: none;
+      margin-top: 18px;
+    }
+
+    .revealed-content.visible {
+      display: block;
+    }
+
+    .revealed-content.parchment-unroll {
+      animation: parchmentUnroll 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes parchmentUnroll {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scaleY(0.86);
+        filter: drop-shadow(0 0 24px rgba(230, 199, 133, 0.45));
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+        filter: drop-shadow(0 0 0 rgba(230, 199, 133, 0));
+      }
+    }
+
+    .parchment-letter {
+      position: relative;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 250, 240, 0.45), transparent 55%),
+        linear-gradient(135deg, var(--parchment) 0%, var(--parchment-edge) 100%);
+      color: #231116;
+      padding: 30px 26px;
+      border-radius: 4px;
+      border: 2px solid #7d5e32;
+      box-shadow:
+        inset 0 0 45px rgba(82, 48, 22, 0.32),
+        inset 0 0 0 5px rgba(125, 94, 50, 0.18),
+        0 14px 32px rgba(0, 0, 0, 0.72);
+      font-size: 1.2rem;
+      line-height: 1.82;
+      margin-bottom: 20px;
+    }
+
+    .parchment-letter p {
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+
+    .letter-signature {
+      text-align: right;
+      font-family: 'Cinzel Decorative', serif;
+      font-weight: 700;
+      color: #6e0c1b;
+      margin-top: 16px;
+      font-size: 1.05rem;
+    }
+
+    /* Detalle único de cada día */
+    .unique-feature-card {
+      background: linear-gradient(175deg, rgba(31, 11, 19, 0.96), rgba(11, 4, 8, 0.98));
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 20px;
+      margin: 18px 0;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.8), inset 0 0 22px rgba(139, 13, 36, 0.28);
+    }
+
+    .unique-feature-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--crimson-bright);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .unique-feature-title {
+      font-family: 'Cinzel Decorative', serif;
+      color: var(--gold-light);
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+    }
+
+    .unique-feature-body {
+      color: var(--text-main);
+      font-size: 1.12rem;
+      line-height: 1.65;
+    }
+
+    .song-dedication-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .song-dedication-item {
+      padding: 9px 12px;
+      border-radius: 4px;
+      background: rgba(10, 4, 7, 0.72);
+      border-left: 3px solid var(--gold);
+      color: var(--parchment);
+      font-size: 1.05rem;
+    }
+
+    .day-photo-frame {
+      margin: 20px 0;
+      padding: 8px;
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      background: linear-gradient(145deg, #240d15, #0a0406);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), inset 0 0 15px rgba(197, 160, 89, 0.25);
+    }
+
+    .day-photo-frame img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      display: block;
+      border-radius: 3px;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+    }
+
+    /* Reproductor Gramófono / Vinilo */
+    .music-card {
+      background: linear-gradient(180deg, rgba(24, 10, 16, 0.95), rgba(11, 5, 8, 0.98));
+      border: 1px solid var(--gold-dim);
+      border-radius: 6px;
+      padding: 18px;
+      margin: 20px 0;
+      box-shadow: inset 0 0 25px rgba(66, 5, 17, 0.35);
+    }
+
+    .vinyl-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .vinyl-disc {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background:
+        conic-gradient(from 0deg, rgba(255,255,255,0.08) 0deg, transparent 35deg, rgba(255,255,255,0.06) 180deg, transparent 220deg),
+        repeating-radial-gradient(circle, #0d0b0d 0px, #0d0b0d 2px, #1f1b1f 3px, #0d0b0d 4px);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+    }
+
+    .vinyl-disc::after {
+      content: "";
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--crimson-bright), var(--crimson-deep));
+      border: 2px solid var(--gold-light);
+    }
+
+    .vinyl-disc.spinning {
+      animation: spin 4.5s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .reward-box {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(139, 13, 36, 0.42), rgba(20, 8, 13, 0.92));
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-top: 20px;
+      box-shadow: inset 0 0 25px rgba(197, 160, 89, 0.14);
+    }
+
+    .reward-emblem {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 6px;
+      color: var(--gold-light);
+    }
+
+    /* Formularios */
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-size: 0.96rem;
+    }
+
+    .form-control {
+      width: 100%;
+      background: #0b0407;
+      border: 1px solid var(--gold-dim);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 5px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.06rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold-light);
+    }
+
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* Componentes de Rituales Victorianos */
+    .wax-seal-btn {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, #d91c3e 0%, #8b0d24 55%, #42040f 100%);
+      border: 4px double var(--gold-light);
+      color: var(--gold-light);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.85),
+        0 0 22px rgba(201, 24, 56, 0.55),
+        inset 0 0 18px rgba(35, 2, 8, 0.8);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .wax-seal-btn:active {
+      transform: scale(0.92);
+    }
+
+    .interactive-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .rune-tile {
+      width: 68px;
+      height: 68px;
+      border-radius: 6px;
+      border: 1px solid var(--gold-dim);
+      background: linear-gradient(165deg, #210b14, #0d0408);
+      color: var(--gold-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      user-select: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+    }
+
+    .rune-tile svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .rune-tile.lit, .rune-tile.matched {
+      background: radial-gradient(circle, #9e112b, #3d0510);
+      border-color: var(--gold-light);
+      box-shadow: 0 0 18px rgba(201, 24, 56, 0.65);
+      transform: translateY(-2px);
+    }
+
+    .cryptex-wheel {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(180deg, #1c0b12, #0b0407);
+      border: 1px solid var(--gold);
+      border-radius: 5px;
+      padding: 8px 12px;
+      margin: 0 5px;
+      box-shadow: inset 0 0 12px rgba(197, 160, 89, 0.18);
+    }
+
+    .cryptex-letter {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.65rem;
+      color: var(--gold-light);
+      margin: 6px 0;
+    }
+
+    .ritual-anim-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 165px;
+      margin: 0 auto 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(197, 160, 89, 0.28);
+      background: radial-gradient(circle at 50% 45%, rgba(139, 13, 36, 0.22), rgba(7, 3, 6, 0.92));
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85);
+    }
+
+    .ritual-fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .ritual-svg-layer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) translateY(0); filter: drop-shadow(0 0 8px rgba(230, 199, 133, 0.8)); }
+      50% { transform: scale(1.14, 0.92) translateY(-2px); filter: drop-shadow(0 0 16px rgba(201, 24, 56, 0.95)); }
+    }
+
+    @keyframes pendulumSwing {
+      0%, 100% { transform: rotate(-28deg); }
+      50% { transform: rotate(28deg); }
+    }
+
+    @keyframes waltzGlide {
+      0%, 100% { transform: translate(-24px, 0) rotate(-6deg); }
+      50% { transform: translate(24px, -6px) rotate(6deg); }
+    }
+
+    .flame-active {
+      transform-origin: center bottom;
+      animation: flameFlicker 0.65s ease-in-out infinite;
+    }
+
+    .pendulum-arm {
+      transform-origin: 220px 16px;
+      animation: pendulumSwing 2.2s ease-in-out infinite;
+    }
+
+    .waltz-couple {
+      transform-origin: center center;
+      animation: waltzGlide 3.2s ease-in-out infinite;
+    }
+
+    /* =========================================================================
+       TRANSICIÓN DE APERTURA GÓTICA VICTORIANA (~3.4s) — SIEMPRE CENTRADA
+       ========================================================================= */
+    .gothic-opening-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(35, 7, 16, 0.96), rgba(4, 2, 4, 0.99));
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .gothic-opening-overlay.active {
+      display: flex;
+      pointer-events: auto;
+    }
+
+    .opening-arch-doors {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .opening-door-panel {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background:
+        repeating-linear-gradient(90deg, rgba(197, 160, 89, 0.05) 0px, rgba(197, 160, 89, 0.05) 2px, transparent 2px, transparent 28px),
+        linear-gradient(180deg, #1b0810 0%, #090306 100%);
+      border-top: 2px solid var(--gold-dim);
+      border-bottom: 2px solid var(--gold-dim);
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.92);
+      transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+
+    .opening-door-left {
+      left: 0;
+      border-right: 2px solid var(--gold);
+      transform: translateX(0);
+    }
+
+    .opening-door-right {
+      right: 0;
+      border-left: 2px solid var(--gold);
+      transform: translateX(0);
+    }
+
+    .gothic-opening-overlay.parting .opening-door-left {
+      transform: translateX(-100%);
+    }
+
+    .gothic-opening-overlay.parting .opening-door-right {
+      transform: translateX(100%);
+    }
+
+    .opening-medallion-wrap {
+      position: relative;
+      z-index: 4;
+      width: 240px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .opening-rays {
+      position: absolute;
+      inset: -40px;
+      color: var(--gold-light);
+      opacity: 0.25;
+      transform: scale(0.75) rotate(0deg);
+      transition: transform 2.6s ease-out, opacity 1.4s ease;
+    }
+
+    .gothic-opening-overlay.awakening .opening-rays {
+      opacity: 0.95;
+      transform: scale(1.22) rotate(45deg);
+    }
+
+    .opening-rose-wheel {
+      position: relative;
+      width: 164px;
+      height: 164px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-light);
+      background: radial-gradient(circle, rgba(201, 24, 56, 0.45), rgba(14, 5, 9, 0.94));
+      box-shadow: 0 0 36px rgba(230, 199, 133, 0.45), inset 0 0 24px rgba(201, 24, 56, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      transform: scale(0.84) rotate(0deg);
+      transition: transform 2.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.5s ease;
+    }
+
+    .gothic-opening-overlay.awakening .opening-rose-wheel {
+      transform: scale(1.12) rotate(135deg);
+      box-shadow: 0 0 58px rgba(230, 199, 133, 0.75), inset 0 0 30px rgba(255, 59, 92, 0.7);
+    }
+
+    .opening-fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* =========================================================================
+       TRANSICIÓN DE CIERRE GÓTICA VICTORIANA (~6s) — MURCIÉLAGOS Y CORAZONES
+       ========================================================================= */
+    .gothic-closing-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 170;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, rgba(44, 7, 18, 0.92), rgba(4, 2, 4, 0.985));
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .gothic-closing-overlay.active {
+      display: flex;
+      pointer-events: auto;
+      opacity: 1;
+    }
+
+    .gothic-closing-overlay.fading-out {
+      opacity: 0;
+      transition: opacity 1.1s ease;
+    }
+
+    .closing-bats-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .closing-shutter {
+      position: fixed;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(22, 8, 14, 0.96) 0%, rgba(7, 3, 5, 0.99) 100%);
+      border-top: 2px solid var(--gold-dim);
+      border-bottom: 2px solid var(--gold-dim);
+      z-index: 2;
+      transition: transform 4.6s cubic-bezier(0.32, 0.08, 0.24, 1);
+    }
+
+    .closing-shutter-left {
+      left: 0;
+      border-right: 2px solid var(--gold-dim);
+      transform: translateX(-100%);
+    }
+
+    .closing-shutter-right {
+      right: 0;
+      border-left: 2px solid var(--gold-dim);
+      transform: translateX(100%);
+    }
+
+    .gothic-closing-overlay.closing-shutters .closing-shutter-left,
+    .gothic-closing-overlay.closing-shutters .closing-shutter-right {
+      transform: translateX(0);
+    }
+
+    .closing-bat-emblem {
+      position: relative;
+      z-index: 4;
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle at 50% 40%, rgba(139, 13, 36, 0.52), rgba(10, 4, 7, 0.94));
+      box-shadow: 0 0 42px rgba(201, 24, 56, 0.58), inset 0 0 24px rgba(230, 199, 133, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.92));
+      animation: closingEmblemPulse 3s ease-in-out infinite;
+    }
+
+    .closing-bat-emblem svg {
+      width: 82px;
+      height: 82px;
+    }
+
+    @keyframes closingEmblemPulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.88; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 220;
+      background: linear-gradient(180deg, #240b15, #0f0408);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 22px;
+      border-radius: 4px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+      font-size: 1.02rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="particlesCanvas"></canvas>
+
+  <!-- Barra Superior Victoriana -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-crest" id="brandCrestIcon" title="Blasón Victoriano"></div>
+      <div>
+        <div class="brand-title gothic-font" id="headerTitle">Crónicas de Invierno Eterno</div>
+        <div class="brand-sub" id="headerSubtitle">25 Noches de Devoción Inmortal</div>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="btn-victorian" id="btnRelicario">
+        <svg class="ui-icon" viewBox="0 0 24 24"><path d="M8 3h8l1 5c0 3-2 5-5 5s-5-2-5-5l1-5z"/><path d="M12 13v6M8 21h8"/></svg>
+        Relicario (<span id="relicCount">0</span>/25)
+      </button>
+      <button type="button" class="btn-victorian" id="btnPreview">
+        <svg class="ui-icon" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>
+        Vista Previa: <span id="previewState">OFF</span>
+      </button>
+      <button type="button" class="btn-victorian" id="btnAmbient">
+        <svg class="ui-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        Caja Musical: <span id="ambientState">OFF</span>
+      </button>
+      <button type="button" class="btn-victorian" id="btnCustomize">
+        <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
+        Personalizar
+      </button>
+    </div>
+  </header>
+
+  <!-- Campo de contraseña discreto -->
+  <div class="secret-gate-bar" id="secretGateBar">
+    <div class="secret-gate-inner">
+      <input type="password" class="secret-gate-input" id="secretPassInput" placeholder="•••••" autocomplete="off" aria-label="Clave secreta" />
+      <button type="button" class="btn-victorian" id="btnSubmitSecret" style="padding: 4px 10px; font-size: 0.85rem;">Abrir</button>
+    </div>
+  </div>
+
+  <!-- Contenido Principal -->
+  <main class="container">
+    <section class="hero">
+      <svg class="corner-ornament corner-tl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M4 60V16C4 9.4 9.4 4 16 4h44"/>
+        <path d="M10 48V20c0-5.5 4.5-10 10-10h28"/>
+        <path d="M16 32c0-8.8 7.2-16 16-16M16 16l10 10M4 4l12 12"/>
+        <circle cx="28" cy="28" r="2.5" fill="currentColor"/>
+      </svg>
+      <svg class="corner-ornament corner-tr" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M4 60V16C4 9.4 9.4 4 16 4h44"/>
+        <path d="M10 48V20c0-5.5 4.5-10 10-10h28"/>
+        <path d="M16 32c0-8.8 7.2-16 16-16M16 16l10 10M4 4l12 12"/>
+        <circle cx="28" cy="28" r="2.5" fill="currentColor"/>
+      </svg>
+      <svg class="corner-ornament corner-bl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M4 60V16C4 9.4 9.4 4 16 4h44"/>
+        <path d="M10 48V20c0-5.5 4.5-10 10-10h28"/>
+        <path d="M16 32c0-8.8 7.2-16 16-16M16 16l10 10M4 4l12 12"/>
+        <circle cx="28" cy="28" r="2.5" fill="currentColor"/>
+      </svg>
+      <svg class="corner-ornament corner-br" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M4 60V16C4 9.4 9.4 4 16 4h44"/>
+        <path d="M10 48V20c0-5.5 4.5-10 10-10h28"/>
+        <path d="M16 32c0-8.8 7.2-16 16-16M16 16l10 10M4 4l12 12"/>
+        <circle cx="28" cy="28" r="2.5" fill="currentColor"/>
+      </svg>
+
+      <div class="hero-emblem" id="heroCrest"></div>
+
+      <div class="hero-subtitle" id="heroDedication">Para el amor que trasciende el tiempo</div>
+      <h1 id="heroMainTitle">Nuestro Adviento Oscuro</h1>
+
+      <svg class="divider-ornament" viewBox="0 0 240 24" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M4 12h88M148 12h88"/>
+        <path d="M120 3l9 9-9 9-9-9 9-9z" fill="rgba(139,13,36,0.55)"/>
+        <circle cx="96" cy="12" r="2.5" fill="currentColor"/>
+        <circle cx="144" cy="12" r="2.5" fill="currentColor"/>
+      </svg>
+
+      <p id="heroIntro">
+        Cada noche de diciembre guarda un ritual distinto, un poema nacido en lo profundo del sentir y un detalle único pensado solo para ti.
+      </p>
+    </section>
+
+    <section class="calendar-grid" id="calendarGrid"></section>
+  </main>
+
+  <!-- Modal de Noche / Día -->
+  <div class="modal-backdrop" id="dayModal">
+    <div class="modal-box" id="dayModalBox">
+      <button type="button" class="modal-close" id="closeDayModal" aria-label="Cerrar">✕</button>
+      <div style="text-align: center;">
+        <div style="color: var(--crimson-bright); font-weight: 700; letter-spacing: 0.22em; font-size: 0.84rem;" id="modalDayBadge">NOCHE I DE DICIEMBRE</div>
+        <h2 style="color: var(--gold-light); font-size: 1.7rem; margin: 4px 0 6px;" id="modalDayTitle">Título del Día</h2>
+      </div>
+
+      <!-- Etapa Interactiva / Ritual -->
+      <div class="game-stage" id="gameStage">
+        <div class="game-instruction" id="gameInstruction">Instrucción del ritual</div>
+        <div class="ritual-whisper" id="ritualWhisper"></div>
+        <div id="gameContainer"></div>
+      </div>
+
+      <!-- Contenido Desbloqueado -->
+      <div class="revealed-content" id="revealedContent">
+        <div class="parchment-letter">
+          <p id="modalLetterText"></p>
+          <div class="letter-signature" id="modalSignature">Con devoción eterna, tuyo.</div>
+        </div>
+
+        <!-- Detalle único exclusivo de la noche -->
+        <div class="unique-feature-card" id="uniqueFeatureCard">
+          <div class="unique-feature-tag" id="uniqueFeatureTag">OFICIO SINGULAR DE LA NOCHE</div>
+          <div class="unique-feature-title" id="uniqueFeatureTitle">Título del Detalle Único</div>
+          <div class="unique-feature-body" id="uniqueFeatureBody"></div>
+        </div>
+
+        <div class="day-photo-frame" id="modalPhotoWrapper" style="display:none;">
+          <img id="modalPhoto" src="" alt="Retrato guardado" />
+        </div>
+
+        <div class="music-card">
+          <div class="vinyl-row">
+            <div class="vinyl-disc" id="vinylDisc"></div>
+            <div style="flex:1; min-width: 180px;">
+              <div style="color: var(--gold-light); font-weight: 700; font-size: 1.08rem;" id="modalSongTitle">Nocturno en Carmesí</div>
+              <div style="color: var(--text-muted); font-size: 0.9rem;" id="modalSongHint">Composición de cámara para esta noche</div>
+            </div>
+            <button type="button" class="btn-victorian" id="btnPlayDayMusic">
+              <svg class="ui-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/></svg>
+              Reproducir
+            </button>
+          </div>
+          <div id="customAudioEmbed" style="margin-top: 12px;"></div>
+        </div>
+
+        <div class="reward-box">
+          <div class="reward-emblem" id="modalRelicIcon"></div>
+          <div class="gothic-font" style="color: var(--gold-light); font-size: 1.18rem; margin: 4px 0;" id="modalRelicName">Reliquia Desbloqueada</div>
+          <p style="color: var(--text-main); font-size: 1.1rem;" id="modalRewardText">Vale especial</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+          <button type="button" class="btn-victorian" id="btnEditCurrentDay">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Editar esta noche
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transición de Apertura Gótica Victoriana (~3.4s) — Siempre centrada en viewport -->
+  <div class="gothic-opening-overlay" id="gothicOpeningOverlay" aria-hidden="true">
+    <div class="opening-arch-doors">
+      <div class="opening-door-panel opening-door-left"></div>
+      <div class="opening-door-panel opening-door-right"></div>
+      <canvas class="opening-fx-canvas" id="openingFxCanvas"></canvas>
+      <div class="opening-medallion-wrap">
+        <svg class="opening-rays" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="110" cy="110" r="92" stroke-dasharray="6 6"/>
+          <path d="M110 6v208M6 110h208M36 36l148 148M184 36L36 184M70 16l80 188M150 16L70 188M16 70l188 80M16 150l188-80"/>
+        </svg>
+        <div class="opening-rose-wheel" id="openingRoseWheel"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transición de Cierre Gótica Victoriana (~6s) — Murciélagos portando corazones -->
+  <div class="gothic-closing-overlay" id="gothicClosingOverlay" aria-hidden="true">
+    <div class="closing-shutter closing-shutter-left"></div>
+    <div class="closing-shutter closing-shutter-right"></div>
+    <canvas class="closing-bats-canvas" id="closingBatsCanvas"></canvas>
+    <div class="closing-bat-emblem" id="closingBatEmblem" aria-hidden="true"></div>
+  </div>
+
+  <!-- Modal Relicario -->
+  <div class="modal-backdrop" id="relicModal">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeRelicModal" aria-label="Cerrar">✕</button>
+      <h2 style="color: var(--gold-light); text-align: center; margin-bottom: 6px;">Relicario de Promesas</h2>
+      <p style="text-align: center; color: var(--text-muted); margin-bottom: 18px; font-style: italic;">
+        Reliquias custodiadas y promesas conquistadas a lo largo de diciembre.
+      </p>
+      <div id="relicList" style="display: grid; gap: 12px;"></div>
+    </div>
+  </div>
+
+  <!-- Modal Personalizar -->
+  <div class="modal-backdrop" id="customModal">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeCustomModal" aria-label="Cerrar">✕</button>
+      <h2 style="color: var(--gold-light); text-align: center; margin-bottom: 14px;">Taller de Personalización</h2>
+
+      <div style="display: flex; gap: 8px; justify-content: center; margin-bottom: 18px; flex-wrap: wrap;">
+        <button type="button" class="btn-victorian active" id="tabGeneral">Portada y Fecha</button>
+        <button type="button" class="btn-victorian" id="tabDays">Editar Noches (1-25)</button>
+      </div>
+
+      <!-- Pestaña General -->
+      <div id="panelGeneral">
+        <div class="form-group">
+          <label>Título Principal del Calendario</label>
+          <input type="text" class="form-control" id="inpMainTitle" />
+        </div>
+        <div class="form-group">
+          <label>Dedicatoria Superior</label>
+          <input type="text" class="form-control" id="inpDedication" />
+        </div>
+        <div class="form-group">
+          <label>Proemio de Bienvenida</label>
+          <textarea class="form-control" id="inpIntro"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Rúbrica / Firma en los Pergaminos</label>
+          <input type="text" class="form-control" id="inpSignature" />
+        </div>
+        <div class="form-group">
+          <label>Día actual de Diciembre (1 al 25)</label>
+          <input type="number" min="1" max="25" class="form-control" id="inpCurrentDay" />
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+          <button type="button" class="btn-crimson" id="btnSaveGeneral">Guardar Cambios</button>
+          <button type="button" class="btn-victorian" id="btnResetAll">Restaurar Valores Originales</button>
+        </div>
+      </div>
+
+      <!-- Pestaña Editar Días (sin botón rojo de guardar día; solo botón cerrar ✕) -->
+      <div id="panelDays" style="display:none;">
+        <div class="form-group">
+          <label>Selecciona la Noche a Inspeccionar</label>
+          <select class="form-control" id="selectEditDay"></select>
+        </div>
+        <div class="form-group">
+          <label>Título de la Noche</label>
+          <input type="text" class="form-control" id="editDayTitle" />
+        </div>
+        <div class="form-group">
+          <label>Poema en Pergamino</label>
+          <textarea class="form-control" id="editDayLetter"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Retrato / Imagen (Sube desde tu dispositivo o pega un enlace URL)</label>
+          <input type="file" accept="image/*" class="form-control" id="editDayImageFile" style="margin-bottom: 6px;" />
+          <input type="text" class="form-control" id="editDayImageUrl" placeholder="https://... o imagen cargada" />
+        </div>
+        <div class="form-group">
+          <label>Título de la Pieza Musical</label>
+          <input type="text" class="form-control" id="editDaySongName" />
+        </div>
+        <div class="form-group">
+          <label>Melodía: Sube un archivo MP3/WAV o pega enlace de Spotify / YouTube</label>
+          <input type="file" accept="audio/*" class="form-control" id="editDayAudioFile" style="margin-bottom: 6px;" />
+          <input type="text" class="form-control" id="editDaySongUrl" placeholder="Enlace de Spotify, YouTube o archivo de audio" />
+        </div>
+        <div class="form-group">
+          <label>Nombre de la Reliquia</label>
+          <input type="text" class="form-control" id="editDayRelicName" />
+        </div>
+        <div class="form-group">
+          <label>Promesa / Vale Real</label>
+          <input type="text" class="form-control" id="editDayReward" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'gothic_victorian_advent_complete_v1';
+      const SECRET_CODE = 'teamo';
+
+      const SVG_MOTIFS = {
+        rose: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M24 26c-6 0-10-4.5-10-10 0-4.5 3.5-8 8-8 3.5 0 6 2.5 6 5.5 0 2.5-2 4.5-4.5 4.5-2 0-3.5-1.5-3.5-3.2"/>
+          <path d="M14 16c-2 4 0 11 10 12 10-1 12-8 10-12"/>
+          <path d="M24 28v16M24 35c-4-2-8-1-9 2 3 1 6 0 9-2zM24 38c4-2 8-1 9 2-3 1-6 0-9-2z"/>
+        </svg>`,
+        bat: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M24 19l-2-4-1 4h6l-1-4-2 4z" fill="currentColor"/>
+          <path d="M21 21c-5-6-13-7-17-3 3 2 4 5 2 8 4-1 7 0 9 3 2-3 5-3 6-1"/>
+          <path d="M27 21c5-6 13-7 17-3-3 2-4 5-2 8-4-1-7 0-9 3-2-3-5-3-6-1"/>
+          <circle cx="24" cy="23" r="3"/>
+        </svg>`,
+        candelabra: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M24 12v30M16 42h16M20 42l4-4 4 4"/>
+          <path d="M12 18v7c0 4 5 6 12 6s12-2 12-6v-7"/>
+          <path d="M24 5c-2 3-2 5 0 7 2-2 2-4 0-7zM12 11c-1.5 2.5-1.5 4.5 0 6 1.5-1.5 1.5-3.5 0-6zM36 11c-1.5 2.5-1.5 4.5 0 6 1.5-1.5 1.5-3.5 0-6z" fill="currentColor"/>
+        </svg>`,
+        chalice: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M14 8h20l-2 12c-1 5-4 8-8 8s-7-3-8-8L14 8z"/>
+          <path d="M15 14h18" stroke-dasharray="2 2"/>
+          <path d="M24 28v12M16 40h16M20 34h8"/>
+        </svg>`,
+        mirror: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <ellipse cx="24" cy="19" rx="10" ry="13"/>
+          <ellipse cx="24" cy="19" rx="7" ry="10" stroke-dasharray="3 2"/>
+          <path d="M24 32v11M21 36h6M22 43h4"/>
+        </svg>`,
+        key: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="24" cy="14" r="6"/>
+          <circle cx="24" cy="14" r="2.5"/>
+          <path d="M24 20v21M24 33h6M24 38h5M18 14h-3M33 14h-3"/>
+        </svg>`,
+        hourglass: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M13 7h22M13 41h22"/>
+          <path d="M16 7c0 9 8 12 8 17s-8 8-8 17M32 7c0 9-8 12-8 17s8 8 8 17"/>
+          <path d="M19 37h10l-5-7-5 7z" fill="currentColor"/>
+        </svg>`,
+        dagger: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M24 5l3 21h-6L24 5z"/>
+          <path d="M15 26h18l-2 3H17l-2-3z"/>
+          <path d="M24 29v11"/>
+          <circle cx="24" cy="42" r="2.5" fill="currentColor"/>
+        </svg>`,
+        crown: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M8 34l4-18 8 8 4-13 4 13 8-8 4 18H8z"/>
+          <path d="M8 38h32"/>
+          <circle cx="24" cy="8" r="1.8" fill="currentColor"/>
+          <circle cx="12" cy="13" r="1.5" fill="currentColor"/>
+          <circle cx="36" cy="13" r="1.5" fill="currentColor"/>
+        </svg>`,
+        astrolabe: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="24" cy="24" r="15"/>
+          <circle cx="24" cy="24" r="9"/>
+          <path d="M24 5v38M5 24h38M11 11l26 26M37 11L11 37"/>
+          <circle cx="24" cy="24" r="3" fill="currentColor"/>
+        </svg>`,
+        moon: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M30 8a16 16 0 1 0 10 28 13 13 0 1 1-10-28z"/>
+          <path d="M32 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z" fill="currentColor"/>
+        </svg>`,
+        grimoire: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="11" y="7" width="26" height="34" rx="2"/>
+          <path d="M16 7v34"/>
+          <path d="M26 17l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1 2-4z"/>
+        </svg>`,
+        cathedral: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M10 41V22c0-9 14-16 14-16s14 7 14 16v19H10z"/>
+          <circle cx="24" cy="22" r="5"/>
+          <path d="M24 17v10M19 22h10M18 41v-9c0-3 6-5 6-5s6 2 6 5v9"/>
+        </svg>`,
+        locket: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M16 7c0 4 4 7 8 7s8-3 8-7"/>
+          <path d="M24 16c-6-5-14 0-14 7 0 8 14 17 14 17s14-9 14-17c0-7-8-12-14-7z"/>
+          <circle cx="24" cy="24" r="3"/>
+        </svg>`,
+        lock: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="13" y="21" width="22" height="19" rx="2"/>
+          <path d="M17 21v-6a7 7 0 0 1 14 0v6"/>
+          <circle cx="24" cy="29" r="2.2" fill="currentColor"/>
+          <path d="M24 31v4"/>
+        </svg>`
+      };
+
+      document.getElementById('brandCrestIcon').innerHTML = `<div style="width:22px;height:22px;color:#e6c785;">${SVG_MOTIFS.rose}</div>`;
+      document.getElementById('heroCrest').innerHTML = SVG_MOTIFS.astrolabe;
+      document.getElementById('openingRoseWheel').innerHTML = `<div style="width:94px;height:94px;">${SVG_MOTIFS.astrolabe}</div>`;
+      document.getElementById('closingBatEmblem').innerHTML = SVG_MOTIFS.bat;
+
+      const DEFAULT_DAYS = [
+        {
+          day: 1, motif: 'rose', gameType: 1, title: 'El Primer Lacre Carmesí',
+          letter: `No hay comarca en mi memoria donde no habite tu nombre antes de pronunciarlo,
+como un eco antiguo que regresa a casa sin pedir permiso.
+Cuando el mundo se vuelve áspero y el invierno exige prudencia,
+es en tu forma de sentir donde encuentro tregua y abrigo.
+
+Amo la paz que nace cuando comprendo que no estoy solo en esta travesía,
+esa certeza silenciosa de que alguien piensa en mí más allá de la distancia.
+Mi cariño por ti no depende del clima ni del cansancio de la jornada;
+es una raíz honda que se aferra a la ternura incluso en la intemperie.
+
+Que este primer umbral de diciembre sea apenas el preludio
+de todo lo bueno que el afecto verdadero sabe sostener.`,
+          uniqueFeature: {
+            tag: 'ACONTECIMIENTO HISTÓRICO DEDICADO',
+            title: '1 de diciembre de 1859: La publicación de "El origen de las especies"',
+            text: 'En un 1 de diciembre como este resuena la memoria de cómo las transformaciones lentas, pacientes y constantes logran dar forma a lo que perdura. Así entiendo lo nuestro: no como un estallido fugaz, sino como un vínculo que madura, se adapta y cobra fuerza en cada estación.'
+          },
+          songName: 'Nocturno de Terciopelo y Caja Musical', songUrl: '', imageUrl: '',
+          relicMotif: 'candelabra', relicName: 'Vela de Sangre Eterna',
+          reward: 'Vale por un abrazo largo y silencioso donde todo el ruido del día quede afuera.'
+        },
+        {
+          day: 2, motif: 'bat', gameType: 2, title: 'Susurros en la Penumbra',
+          letter: `Cuando cae la tarde y las horas bajan la voz,
+mi gratitud hacia tu presencia se vuelve más nítida y honda.
+No necesito grandes fastos para sentir que me acompañas:
+basta saber que existe un espacio donde mi alma es escuchada.
+
+Guardas en tu manera de estar una calidez que desarma mis dudas,
+un consuelo discreto que llega justo cuando más lo necesito.
+Si alguna vez la noche pesa demasiado sobre los pensamientos,
+tu recuerdo actúa como una lámpara encendida en el pasillo.
+
+Hoy te entrego esta segunda noche como testimonio
+de lo mucho que valoro la serenidad que despiertas en mí.`,
+          uniqueFeature: {
+            tag: 'CINCO CANCIONES DEDICADAS SOLO A ESTE DÍA',
+            title: 'Banda sonora de la segunda noche',
+            songs: [
+              '1. "Nocturne in E-flat Major, Op. 9 No. 2" — Frédéric Chopin (por la calma que ordena el pecho)',
+              '2. "Clair de Lune" — Claude Debussy (por la luz suave que entra sin hacer ruido)',
+              '3. "Nuvole Bianche" — Ludovico Einaudi (por el avance sereno de los días que importan)',
+              '4. "Comptine d’un autre été: L’après-midi" — Yann Tiersen (por la ternura intacta de los pequeños comienzos)',
+              '5. "Gymnopédie No. 1" — Erik Satie (por el descanso interior que me regalas)'
+            ]
+          },
+          songName: 'Vals de las Sombras', songUrl: '', imageUrl: '',
+          relicMotif: 'bat', relicName: 'Broche del Quiróptero Real',
+          reward: 'Vale por una tarde tranquila eligiendo tú cada película o serie sin prisas.'
+        },
+        {
+          day: 3, motif: 'astrolabe', gameType: 3, title: 'Constelación de Dos Almas',
+          letter: `Hay afinidades que no se explican con argumentos breves,
+sino con la extraña naturalidad de reconocerse en lo esencial.
+Hablar contigo tiene el don de devolverle sentido a lo cotidiano,
+como si cada palabra compartida acomodara piezas dispersas.
+
+Me conmueve la lealtad de tu afecto y la nobleza de tu espíritu,
+esa manera tuya de cuidar sin hacer alarde de ello.
+En el mapa íntimo de mis días ocupas un sitio irrevocable,
+un punto cardinal al que siempre regreso cuando busco rumbo.
+
+Esta tercera noche celebra la fortuna de haberte encontrado
+en medio de tantas rutas posibles.`,
+          uniqueFeature: {
+            tag: 'CRÓNICA DEL CIELO NOCTURNO',
+            title: 'La alineación de Orión y Sirio en las noches de diciembre',
+            text: 'Durante diciembre, el cazador celeste y la estrella más brillante del firmamento nocturno se muestran con nitidez sobre el horizonte. Pienso en dos presencias que se acompañan a la distancia sin perder su propia luz, guiando la mirada cuando el cielo se despeja.'
+          },
+          songName: 'Astrolabio del Firmamento', songUrl: '', imageUrl: '',
+          relicMotif: 'astrolabe', relicName: 'Fragmento de Estrella Caída',
+          reward: 'Vale por tu postre o antojo dulce favorito llevado hasta tus manos.'
+        },
+        {
+          day: 4, motif: 'mirror', gameType: 4, title: 'El Espejo de Plata Empañado',
+          letter: `Lo más hermoso de lo que siento por ti no está en la superficie,
+sino en cómo me inspiras a ser más paciente, más humano y más entero.
+A tu lado aprendí que el afecto sincero no busca poseer,
+sino cuidar, comprender y celebrar lo que el otro es.
+
+Cuando me detengo a pensar en lo que hemos construido,
+descubro una confianza rara que me sostiene por dentro.
+Eres ese espejo de lucidez donde mis miedos pierden peso
+y mis mejores intenciones encuentran voz clara.
+
+Que esta cuarta noche guarde el agradecimiento profundo
+que me produces simplemente por existir en mi vida.`,
+          uniqueFeature: {
+            tag: 'TESTIMONIO DE CONFIANZA',
+            title: 'El pacto de la transparencia serena',
+            text: 'En un mundo acelerado y ruidoso, lo más valioso es tener un refugio donde no haya que fingir ni defenderse. Esta noche queda sellada la promesa de escucharnos con honestidad, delicadeza y respeto.'
+          },
+          songName: 'Reflejo Inmortal', songUrl: '', imageUrl: '',
+          relicMotif: 'mirror', relicName: 'Espejo de Mano Victoriano',
+          reward: 'Vale por una salida fotográfica donde capturemos nuestros mejores momentos.'
+        },
+        {
+          day: 5, motif: 'key', gameType: 5, title: 'La Caja de Música Nocturna',
+          letter: `Si mi corazón tuviera un mecanismo secreto de bronce,
+giraría al compás exacto de tu nombre pronunciado en voz baja.
+Hay melodías invisibles que nacen de una conversación sincera,
+de una risa compartida a destiempo o de un mensaje oportuno.
+
+Me fascina cómo logras transformar un día ordinario
+en un recuerdo que quiero conservar intacto en la memoria.
+No hay prisa en esta sinfonía que vamos componiendo juntos;
+cada nota tiene su propio valor y su propio tiempo.
+
+Hoy dejo sonando esta quinta noche como una promesa
+de seguir armonizando lo que nos une.`,
+          uniqueFeature: {
+            tag: 'RESONANCIA MUSICAL DEL DÍA',
+            title: 'El secreto de las cajas de música de Ginebra',
+            text: 'En el siglo XIX, los maestros relojeros afinaban a mano cada púa de acero sobre un cilindro giratorio para que una sola cuerda bastara para sostener una melodía entera. Así siento tu presencia: con un gesto mínimo logras ordenar toda mi música interior.'
+          },
+          songName: 'Cuerda de Plata', songUrl: '', imageUrl: '',
+          relicMotif: 'key', relicName: 'Llave Maestra de la Caja Musical',
+          reward: 'Vale por una lista de canciones hecha a tu medida con dedicatoria especial.'
+        },
+        {
+          day: 6, motif: 'moon', gameType: 6, title: 'El Tarot de los Amantes',
+          letter: `No creo en el azar ciego cuando miro hacia atrás y te veo,
+sino en la dicha de haber sabido elegir quedarme y apostar.
+El afecto verdadero se demuestra en los días comunes,
+cuando no hay escenario especial y aun así hay entrega.
+
+Admiro tu sensibilidad, tu entereza y la forma en que sientes
+incluso aquello que callas para no cargar a otros.
+Quiero ser siempre para ti un lugar seguro, firme y leal,
+donde puedas soltar cargas y respirar con libertad.
+
+En esta sexta noche te elijo de nuevo, con plena conciencia
+y con el alma entera puesta en lo que compartimos.`,
+          uniqueFeature: {
+            tag: 'PRESAGIO DE AFECTO',
+            title: 'La carta de la Templanza y el Encuentro',
+            text: 'Más allá de cualquier adivinación, el verdadero presagio de esta noche es la certeza de que el cariño cultivado con paciencia transforma la incertidumbre en calma compartida.'
+          },
+          songName: 'Arcano Mayor VI', songUrl: '', imageUrl: '',
+          relicMotif: 'moon', relicName: 'Lámina Dorada de Los Enamorados',
+          reward: 'Vale por elegir tú el destino de nuestra próxima salida o paseo.'
+        },
+        {
+          day: 7, motif: 'chalice', gameType: 7, title: 'El Cáliz de la Devoción',
+          letter: `Se cumple la primera semana de este adviento íntimo,
+y cada jornada ha dejado una huella luminosa en mi interior.
+Brindo en silencio por tu compañía, por tu paciencia,
+y por la dulzura con la que habitas mis pensamientos.
+
+A veces las palabras quedan cortas frente a un cariño tan hondo,
+pero el afecto auténtico se reconoce en su constancia.
+Te llevo conmigo cuando trabajo, cuando descanso y cuando sueño,
+como una certeza tibia que no se apaga con las horas.
+
+Que esta séptima noche celebre todo lo que ya floreció
+y lo que aguarda su turno para brotar.`,
+          uniqueFeature: {
+            tag: 'BRINDIS DE LA PRIMERA SEMANA',
+            title: 'Siete noches de gratitud acumulada',
+            text: 'Siete días representan un ciclo completo de observación y afecto: cada noche ha sumado un motivo más para agradecer tu existencia y celebrar la profundidad de lo que sentimos.'
+          },
+          songName: 'Néctar de Medianoche', songUrl: '', imageUrl: '',
+          relicMotif: 'chalice', relicName: 'Cáliz de Rubí Tallado',
+          reward: 'Vale por tu bebida caliente o fría favorita preparada o traída para ti.'
+        },
+        {
+          day: 8, motif: 'cathedral', gameType: 8, title: 'El Rosetón de la Catedral',
+          letter: `Como la luz que atraviesa los vitrales de una nave antigua
+y convierte la piedra fría en un mosaico de colores vivos,
+así iluminas tú los rincones donde antes había cansancio.
+
+No hace falta que digas nada extraordinario para conmoverme;
+me basta saber que estás ahí, sosteniendo este lazo con verdad.
+Tu ternura tiene el poder de suavizar las aristas del mundo
+y recordarme que vale la pena amar con profundidad.
+
+Hoy levanto esta octava noche como un vitral dedicado
+a la claridad emocional que me regalas.`,
+          uniqueFeature: {
+            tag: 'ARQUITECTURA DEL ALMA',
+            title: 'El rosetón gótico y la luz filtrada',
+            text: 'Los grandes rosetones medievales reunían fragmentos distintos en un círculo armónico para que la luz entrara matizada y cálida. Cada momento vivido contigo es un fragmento que completa nuestra propia vidriera.'
+          },
+          songName: 'Catedral de Invierno', songUrl: '', imageUrl: '',
+          relicMotif: 'cathedral', relicName: 'Vitral de Cristal Carmesí',
+          reward: 'Vale por una carta escrita a mano en papel especial solo para ti.'
+        },
+        {
+          day: 9, motif: 'rose', gameType: 9, title: 'Lluvia de Pétalos Oscuros',
+          letter: `Hay afectos que resisten el paso de los días sin marchitarse,
+porque no nacen del capricho sino de una raíz sincera.
+Me importa tu bienestar, me importan tus sueños y tus silencios,
+y me importa acompañarte con respeto en cada etapa.
+
+Cuando el cansancio toca tu puerta, quisiera que supieras
+que aquí tienes un respaldo honesto que no te suelta.
+El amor que te profeso no es un adorno pasajero;
+es una decisión cotidiana de cuidar lo que quiero.
+
+Que esta novena noche caiga suave sobre tus horas
+como un abrigo de terciopelo sin peso.`,
+          uniqueFeature: {
+            tag: 'BOTÁNICA SIMBÓLICA',
+            title: 'La rosa de invierno y su resistencia silenciosa',
+            text: 'En pleno frío, ciertas especies florecen cuando casi todo parece dormido. Esa resistencia discreta simboliza el afecto que permanece firme incluso cuando las circunstancias exigen más templanza.'
+          },
+          songName: 'Jardín de Espinas', songUrl: '', imageUrl: '',
+          relicMotif: 'rose', relicName: 'Rosa Preservada en Cristal',
+          reward: 'Vale por una flor elegida especialmente para alegrarte el día.'
+        },
+        {
+          day: 10, motif: 'hourglass', gameType: 10, title: 'El Reloj de Arena de Obsidiana',
+          letter: `El tiempo suele correr sin piedad cuando no estamos juntos,
+pero se vuelve manso y generoso cuando compartimos un instante.
+No me preocupa que los relojes avancen si a su paso
+crece la complicidad y se afirma el cariño mutuo.
+
+Cada conversación contigo deja un poso de serenidad
+que me acompaña mucho después de haber terminado.
+Gracias por hacer que el presente tenga tanta densidad emocional
+que no necesite envidiarle nada al pasado.
+
+En esta décima noche celebro el valor de cada minuto
+que nos pertenece.`,
+          uniqueFeature: {
+            tag: 'MEDIDA DEL TIEMPO ÍNTIMO',
+            title: 'El reloj de arena y el instante denso',
+            text: 'Un reloj de arena no mide el tiempo por su velocidad, sino por la continuidad de cada grano que cae. Así se miden los momentos compartidos: por su profundidad y no por su duración.'
+          },
+          songName: 'Arenas del Tiempo', songUrl: '', imageUrl: '',
+          relicMotif: 'hourglass', relicName: 'Reloj de Arena de Obsidiana',
+          reward: 'Vale por un masaje relajante de hombros y manos para liberar tensiones.'
+        },
+        {
+          day: 11, motif: 'key', gameType: 11, title: 'El Criptograma del Pacto',
+          letter: `No hay cifra más clara para mi interior que la palabra amor
+cuando pienso en el afecto limpio que siento por ti.
+Es un afecto que respeta, que acompaña y que construye,
+sin exigencias vacías ni sombras de orgullo.
+
+Me gusta cómo nos entendemos en los matices más sutiles,
+en aquello que se intuye antes de que haga falta explicarlo.
+Guardar lo nuestro con cuidado es mi manera de honrar
+un vínculo que considero sagrado en su sencillez.
+
+Que esta undécima noche abra el cofre de nuestra complicidad
+con la llave de la lealtad.`,
+          uniqueFeature: {
+            tag: 'CIFRA SECRETA DE LA NOCHE',
+            title: 'La palabra A-M-O-R como clave maestra',
+            text: 'Cada letra de esta palabra representa un pilar: Aceptación, Memoria, Olvido de rencores y Respaldo mutuo. Cuando se alinean, ninguna cerradura del mundo puede separar a dos almas que se eligen.'
+          },
+          songName: 'El Código de Bronce', songUrl: '', imageUrl: '',
+          relicMotif: 'key', relicName: 'Cryptex de Bronce Antiguo',
+          reward: 'Vale por un deseo especial que podrás pedirme cuando lo decidas.'
+        },
+        {
+          day: 12, motif: 'rose', gameType: 12, title: 'El Florecer de Medianoche',
+          letter: `Llegamos a la mitad del camino hacia la Navidad,
+y mi sentir hacia ti se ha vuelto más claro y más firme.
+No es solo lo que compartimos hoy, sino la tranquilidad
+de saber que mi cariño por ti tiene hondura y porvenir.
+
+Me emociona pensar en cuántas cosas lindas podemos conversar,
+cuántos planes sencillos podemos soñar sin apresurarnos.
+Tu presencia en mi vida es un regalo que no doy por sentado
+ni un solo día de este invierno.
+
+Que esta duodécima noche florezca en calma
+dentro de tu pecho.`,
+          uniqueFeature: {
+            tag: 'ECUADOR DEL ADVIENTO',
+            title: 'Doce noches: la mitad del viaje luminoso',
+            text: 'Al alcanzar el día doce, la mitad del recorrido ya está escrita. Es el punto exacto para mirar atrás con gratitud por las primeras doce noches y mirar adelante con ilusión serena.'
+          },
+          songName: 'Despertar Carmesí', songUrl: '', imageUrl: '',
+          relicMotif: 'rose', relicName: 'Rosa de Filigrana Dorada',
+          reward: 'Vale por un detalle artístico o escrito hecho exclusivamente para ti.'
+        },
+        {
+          day: 13, motif: 'astrolabe', gameType: 13, title: 'El Oráculo del Péndulo',
+          letter: `Hay quienes temen los números impares o las fechas marcadas,
+pero yo solo veo una ocasión más para agradecerte.
+Porque la verdadera fortuna no depende de supersticiones,
+sino de tener cerca un afecto leal que me hace bien.
+
+Aprecio tu forma de sentir el mundo, tu sensibilidad honesta
+y la delicadeza con la que sabes estar presente.
+Si el oráculo de esta noche tuviera que pronunciar una verdad,
+diría que mi cariño por ti es sereno, profundo y verdadero.
+
+Que esta decimotercera noche te envuelva en paz
+y te recuerde cuánto importas.`,
+          uniqueFeature: {
+            tag: 'LECTURA DEL PÉNDULO',
+            title: 'La oscilación entre la calma y la certeza',
+            text: 'Un péndulo oscila de un lado a otro hasta encontrar su centro de gravedad. En nuestras noches, el centro siempre es el mismo: el afecto sincero que nos acerca sin perder nuestra esencia.'
+          },
+          songName: 'Oscilación Nocturna', songUrl: '', imageUrl: '',
+          relicMotif: 'astrolabe', relicName: 'Péndulo de Granate',
+          reward: 'Vale por una noche de juegos, charlas o lectura compartida.'
+        },
+        {
+          day: 14, motif: 'cathedral', gameType: 14, title: 'El Órgano de las Sombras',
+          letter: `Cada emoción profunda resuena dentro de uno como un órgano grave
+que llena toda la estancia sin necesidad de estridencia.
+Así resuena tu recuerdo cuando me detengo a pensar en ti:
+con una gravedad serena que lo ordena todo por dentro.
+
+Me conmueve la capacidad que tienes de tocar fibras sensibles
+con una palabra amable o con un gesto de comprensión.
+Lo nuestro tiene esa nobleza de las cosas que no se improvisan,
+sino que se sostienen con cuidado día tras día.
+
+Hoy dejo que esta decimocuarta noche vibre en armonía
+con todo lo que siento por ti.`,
+          uniqueFeature: {
+            tag: 'RESONANCIA DE TUBOS Y VOCES',
+            title: 'El eco prolongado en las bóvedas de piedra',
+            text: 'En las grandes naves de piedra, una nota sostenida tarda varios segundos en apagarse mientras se mezcla con la siguiente. Así perduran los gestos amables: dejan un eco largo que acompaña mucho después.'
+          },
+          songName: 'Toccata en Re Menor para Ti', songUrl: '', imageUrl: '',
+          relicMotif: 'cathedral', relicName: 'Partitura Iluminada en Oro',
+          reward: 'Vale por una canción dedicada y cantada o compartida especialmente para ti.'
+        },
+        {
+          day: 15, motif: 'locket', gameType: 15, title: 'El Camafeo Guardado',
+          letter: `Si existiera un relicario invisible donde guardar lo más sagrado,
+allí estarían todos los instantes en que me hiciste sentir en casa.
+No es un amor ruidoso ni ostentoso lo que te ofrezco,
+sino una devoción callada que sabe permanecer.
+
+Me importa cómo te sientes, me importa lo que esperas del mañana
+y me importa cuidar este espacio de confianza que compartimos.
+Cada día contigo reafirma que el afecto más valioso
+es aquel que brinda abrigo sin pedir nada a cambio.
+
+En esta decimoquinta noche cierro el camafeo con gratitud
+y con el alma tranquila.`,
+          uniqueFeature: {
+            tag: 'MEMORIA CUSTODIADA',
+            title: 'El arte victoriano del guardapelo familiar',
+            text: 'En la época victoriana, un guardapelo era un santuario portátil donde se guardaba aquello que se deseaba tener cerca del corazón en todo viaje. Hoy ese refugio simbólico guarda nuestro afecto.'
+          },
+          songName: 'Guardapelo de Oro Viejo', songUrl: '', imageUrl: '',
+          relicMotif: 'locket', relicName: 'Camafeo Victoriano de Oro',
+          reward: 'Vale por un detalle o accesorio elegido pensando en tu estilo.'
+        },
+        {
+          day: 16, motif: 'candelabra', gameType: 16, title: 'Faroles en el Bosque',
+          letter: `Aun cuando el camino parezca largo o el invierno se sienta denso,
+saber que contamos el uno con el otro aclara el horizonte.
+Tu compañía tiene el don de dar sentido a las pausas,
+de convertir el silencio en un diálogo sin palabras.
+
+Admiro la autenticidad con la que entregas tu cariño
+y la manera en que logras que lo sencillo parezca único.
+No necesito promesas grandilocuentes cuando tengo la certeza
+de un afecto honesto que camina a paso firme.
+
+Que esta decimosexta noche encienda un farol de serenidad
+en cada pensamiento tuyo.`,
+          uniqueFeature: {
+            tag: 'SENDERO DE INVIERNO',
+            title: 'La luz de los faroles sobre la escarcha',
+            text: 'Un solo farol en un sendero oscuro no ilumina todo el bosque, pero alumbra con claridad el siguiente paso. Así actúa el cariño compartido: aclara el paso presente y devuelve la calma.'
+          },
+          songName: 'Sendero Iluminado', songUrl: '', imageUrl: '',
+          relicMotif: 'candelabra', relicName: 'Farol de Hierro Forjado',
+          reward: 'Vale por una caminata tranquila juntos al atardecer o bajo las luces.'
+        },
+        {
+          day: 17, motif: 'grimoire', gameType: 17, title: 'El Grimorio de Nuestros Días',
+          letter: `Nuestra historia se escribe en páginas que no necesitan prisa,
+sino tinta sincera, paciencia y ganas de comprenderse.
+Cada charla, cada broma compartida y cada instante de apoyo
+van formando un libro que me encanta releer en la memoria.
+
+Me llena de alegría ver cómo lo que sentimos se profundiza
+sin perder la ternura de los primeros encuentros.
+No hay página en este diario íntimo que no agradezca haber escrito
+contigo a mi lado.
+
+Que esta decimoséptima noche sume un capítulo luminoso
+a nuestro libro compartido.`,
+          uniqueFeature: {
+            tag: 'CRÓNICA DE PÁGINAS VIVAS',
+            title: 'El libro que se escribe con cada conversación',
+            text: 'A diferencia de los libros ya impresos, nuestra historia tiene páginas en blanco que se llenan con cada palabra honesta, cada risa compartida y cada apoyo en los momentos difíciles.'
+          },
+          songName: 'Páginas Vivas', songUrl: '', imageUrl: '',
+          relicMotif: 'grimoire', relicName: 'Grimorio Encuadernado en Piel',
+          reward: 'Vale por escribir juntos un poema, historia o lista de sueños.'
+        },
+        {
+          day: 18, motif: 'moon', gameType: 18, title: 'Eclipse de Sangre y Oro',
+          letter: `Hay encuentros en la vida que se sienten como un eclipse raro:
+dos fuerzas distintas que coinciden en el momento exacto
+y transforman el paisaje entero con su conjunción.
+
+Siento que contigo aprendí a mirar lo que importa
+con una profundidad que antes no sabía nombrar.
+Tu afecto me da equilibrio, me da ternura y me da fuerza
+para afrontar los días con el corazón abierto.
+
+En esta decimoctava noche celebro esa conjunción singular
+que nos reunió en el tiempo.`,
+          uniqueFeature: {
+            tag: 'FENÓMENO CELESTE DEL DÍA',
+            title: 'El encuentro de la sombra y el halo dorado',
+            text: 'En un eclipse, el borde dorado que rodea la penumbra demuestra que incluso en los instantes más intensos subsiste una luz firme. Es una bella imagen de cómo el afecto acompaña en todo momento.'
+          },
+          songName: 'Eclipse Total', songUrl: '', imageUrl: '',
+          relicMotif: 'moon', relicName: 'Medallón del Eclipse',
+          reward: 'Vale por una cita nocturna para mirar el cielo o las luces de la noche.'
+        },
+        {
+          day: 19, motif: 'dagger', gameType: 19, title: 'Memoria de los Inmortales',
+          letter: `La memoria del corazón conserva aquello que toca lo esencial,
+mucho más allá de lo que anota cualquier calendario.
+Guardo con esmero cada detalle de tu forma de querer,
+cada gesto de cercanía y cada instante de complicidad.
+
+Lo que siento por ti no se desgasta con la rutina;
+al contrario, se afina y se vuelve más lúcido con el tiempo.
+Gracias por permitirme conocer tu mundo interior
+y por compartir conmigo la verdad de lo que sientes.
+
+Que esta decimonovena noche honre la memoria viva
+de todo lo bueno que nos une.`,
+          uniqueFeature: {
+            tag: 'ARCHIVO DE LA MEMORIA',
+            title: 'Los pequeños detalles que permanecen intactos',
+            text: 'Con los años se olvidan muchos datos, pero nunca se olvida cómo nos hizo sentir alguien en un momento de calma o de duda. Tu afecto ocupa un lugar permanente en esa memoria.'
+          },
+          songName: 'Recuerdos Eternos', songUrl: '', imageUrl: '',
+          relicMotif: 'dagger', relicName: 'Daga Ceremonial de Plata',
+          reward: 'Vale por cumplir un antojo o capricho de comida que te encante.'
+        },
+        {
+          day: 20, motif: 'bat', gameType: 20, title: 'La Jaula de Cristal',
+          letter: `Quedan solo cinco noches para que llegue la Navidad,
+y mi sentir hacia ti se mantiene firme, tierno y agradecido.
+Amar de verdad es respetar la libertad y la singularidad del otro,
+mientras se construye un espacio común donde ambos quieran estar.
+
+Me maravilla tu esencia, tu sensibilidad y tu manera única
+de darle color a las horas con tu presencia.
+No quiero atarte a nada que no nazca de tu propia alegría;
+quiero caminar a tu lado con cariño y fidelidad.
+
+En esta vigésima noche celebro la libertad compartida
+de elegirnos cada día.`,
+          uniqueFeature: {
+            tag: 'VUELO Y LIBERTAD COMPARTIDA',
+            title: 'Las alas que eligen volver por voluntad propia',
+            text: 'El afecto más genuino no encierra: abre espacio para crecer y florecer. Cuando dos personas eligen acompañarse libremente, cada encuentro cobra un valor doble.'
+          },
+          songName: 'Alas de Obsidiana', songUrl: '', imageUrl: '',
+          relicMotif: 'bat', relicName: 'Emblema Alado de Plata',
+          reward: 'Vale por una salida sorpresa planeada con cariño de principio a fin.'
+        },
+        {
+          day: 21, motif: 'candelabra', gameType: 21, title: 'El Solsticio de Invierno',
+          letter: `En la noche más larga del año, cuando la oscuridad se extiende,
+el cariño sincero se vuelve el calor más necesario y real.
+Quiero que sientas que no estás sola frente a ningún invierno,
+porque mi afecto está presente para acompañarte y sostenerte.
+
+A partir del solsticio, la luz comienza poco a poco a ganar terreno,
+como una promesa silenciosa de días más claros.
+Así quiero que sea mi presencia para ti: una luz constante
+que acompaña en la sombra y celebra en la claridad.
+
+Hoy te entrego esta vigésima primera noche como un refugio cálido
+en pleno corazón del invierno.`,
+          uniqueFeature: {
+            tag: 'EFEMÉRIDE DEL SOLSTICIO',
+            title: 'El punto de giro en el que regresa la luz',
+            text: 'El solsticio de invierno marca el instante en que la noche alcanza su mayor extensión y, desde ese mismo punto, la luz inicia su regreso gradual. Es símbolo de renovación, esperanza y constancia.'
+          },
+          songName: 'Solsticio Sagrado', songUrl: '', imageUrl: '',
+          relicMotif: 'candelabra', relicName: 'Llama del Solsticio',
+          reward: 'Vale por una tarde acogedora con bebida caliente, mantas y charla sin prisa.'
+        },
+        {
+          day: 22, motif: 'locket', gameType: 22, title: 'El Hilo Rojo del Destino',
+          letter: `Hay lazos que no se ven a simple vista pero se sienten en cada paso,
+como un hilo sutil y resistente que une dos corazones sinceros.
+No importa cuántas vueltas dé el tiempo ni cuántos días pasen:
+lo que hemos tejido con paciencia tiene hebras firmes.
+
+Me importa cuidar este vínculo con delicadeza y respeto,
+evitando las durezas innecesarias y escuchando con el alma.
+Gracias por cada gesto tuyo que ha fortalecido este lazo
+y por hacer que lo nuestro tenga tanta verdad.
+
+Que esta vigésima segunda noche afirme la continuidad
+de este hilo que nos reúne.`,
+          uniqueFeature: {
+            tag: 'LEYENDA DEL LAZO INVISIBLE',
+            title: 'La hebra que resiste el paso de la distancia',
+            text: 'Más allá del mito, un vínculo fuerte se teje con constancia, empatía y palabra honesta. Cada día que nos cuidamos mutuamente hacemos más firme esa hebra compartida.'
+          },
+          songName: 'Lazo Carmesí', songUrl: '', imageUrl: '',
+          relicMotif: 'locket', relicName: 'Carrete de Seda Carmesí',
+          reward: 'Vale por un detalle simbólico a juego para llevar como recuerdo.'
+        },
+        {
+          day: 23, motif: 'chalice', gameType: 23, title: 'Las Tres Joyas del Juramento',
+          letter: `A solo dos noches de la Nochebuena, quiero resumir en tres palabras
+lo que sostiene mi cariño por ti: ternura, lealtad y gratitud.
+Ternura para tratarte siempre con cuidado y delicadeza,
+lealtad para estar presente cuando la vida lo pida,
+y gratitud por el privilegio de conocer tu corazón.
+
+No necesito grandes discursos para demostrar lo que siento;
+me basta con ser coherente con el afecto que te profeso.
+Eres una presencia insustituible en el balance de mis días.
+
+Que esta vigésima tercera noche guarde estas tres promesas
+en lo más hondo de tu pecho.`,
+          uniqueFeature: {
+            tag: 'TRÍADA DEL JURAMENTO',
+            title: 'Ternura, Lealtad y Gratitud',
+            text: 'Tres virtudes sencillas sostienen cualquier vínculo duradero: la ternura que suaviza, la lealtad que permanece y la gratitud que reconoce el valor del otro cada día.'
+          },
+          songName: 'Tesoro Oculto', songUrl: '', imageUrl: '',
+          relicMotif: 'chalice', relicName: 'Rubí Corazón de Invierno',
+          reward: 'Vale por un regalo especial en nuestra próxima cita.'
+        },
+        {
+          day: 24, motif: 'crown', gameType: 24, title: 'Nochebuena: El Baile Eterno',
+          letter: `Esta noche tiene un brillo particular en el calendario y en el alma,
+porque celebramos la víspera de Navidad con el corazón dispuesto.
+Si pudiéramos detener el tiempo en un salón iluminado en silencio,
+mi mayor alegría sería compartir contigo este instante de paz.
+
+Te deseo una Nochebuena serena, rodeada de afecto sincero,
+donde todo lo pesado quede atrás y solo quede espacio para la calma.
+Gracias por haber iluminado este diciembre con tu existencia
+y por hacer que esta noche tenga un sentido tan especial para mí.
+
+Que esta vigésima cuarta noche te abrace con dulzura
+y te prepare para la mañana que llega.`,
+          uniqueFeature: {
+            tag: 'VÍSPERA DE NOCHEBUENA',
+            title: 'La quietud solemne antes de la medianoche',
+            text: 'La Nochebuena invita a bajar el ritmo, reconciliarse con lo vivido y agradecer los afectos que nos sostienen. Esta noche está consagrada a la paz compartida y al cariño profundo.'
+          },
+          songName: 'Vals de Nochebuena', songUrl: '', imageUrl: '',
+          relicMotif: 'crown', relicName: 'Diadema de Rosas y Oro',
+          reward: 'Vale por un baile lento juntos y una cena especial de Nochebuena.'
+        },
+        {
+          day: 25, motif: 'crown', gameType: 25, title: 'Navidad: Juramento Inmortal',
+          letter: `Feliz Navidad, amor de mi vida, en este vigésimo quinto amanecer.
+Veinticinco noches hemos recorrido paso a paso, ritual a ritual,
+y en cada una de ellas ha quedado la huella de un cariño profundo.
+
+Mi mayor regalo en esta fecha no es lo que pueda envolverse en papel,
+sino la dicha de quererte con limpieza, paciencia y verdad.
+Quiero seguir acompañándote en los días luminosos y en los días grises,
+cuidando lo que sentimos como el tesoro más valioso que poseo.
+
+Que esta Navidad marque el comienzo de un nuevo ciclo sereno
+donde sigamos creciendo juntos en afecto y comprensión.`,
+          uniqueFeature: {
+            tag: 'CORONACIÓN DE LAS 25 NOCHES',
+            title: 'El juramento de continuidad más allá de diciembre',
+            text: 'Aunque el calendario de adviento concluye hoy, el afecto que lo inspiró continúa cada día del año. Gracias por cada noche compartida y por todo lo que aún está por venir.'
+          },
+          songName: 'Sinfonía de Eternidad', songUrl: '', imageUrl: '',
+          relicMotif: 'crown', relicName: 'Corazón Inmortal de Oro y Sangre',
+          reward: 'GRAN PREMIO FINAL: Tu regalo principal de Navidad + una cita inolvidable elegida a tu gusto.'
+        }
+      ];
+
+      let state = {
+        mainTitle: 'Nuestro Adviento Oscuro',
+        dedication: 'Para el amor que trasciende el tiempo',
+        intro: 'Cada noche de diciembre guarda un ritual distinto, un poema nacido en lo profundo del sentir y un detalle único pensado solo para ti.',
+        signature: 'Con devoción eterna, tuyo.',
+        currentDay: 3,
+        previewAll: false,
+        completedDays: [],
+        days: JSON.parse(JSON.stringify(DEFAULT_DAYS))
+      };
+
+      let adminUnlocked = false;
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            state = Object.assign({}, state, parsed);
+            if (!Array.isArray(state.days) || state.days.length !== 25) {
+              state.days = JSON.parse(JSON.stringify(DEFAULT_DAYS));
+            } else {
+              state.days = state.days.map((d, idx) => {
+                const def = DEFAULT_DAYS[idx] || DEFAULT_DAYS[0];
+                return Object.assign({}, def, d, {
+                  day: idx + 1,
+                  gameType: idx + 1,
+                  uniqueFeature: d.uniqueFeature || def.uniqueFeature
+                });
+              });
+            }
+            if (!Array.isArray(state.completedDays)) {
+              state.completedDays = [];
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toastMsg');
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => { el.style.display = 'none'; }, 3400);
+      }
+
+      // =========================================================================
+      // ACCESO DISCRETO CON CONTRASEÑA "teamo"
+      // =========================================================================
+      function unlockAdminControls() {
+        adminUnlocked = true;
+        document.getElementById('btnPreview').classList.add('unlocked-admin');
+        document.getElementById('btnCustomize').classList.add('unlocked-admin');
+        document.getElementById('secretGateBar').classList.remove('open');
+        document.getElementById('secretPassInput').value = '';
+        showToast('Controles reservados habilitados');
+      }
+
+      function checkSecretPassword() {
+        const inp = document.getElementById('secretPassInput');
+        const val = (inp.value || '').trim().toLowerCase();
+        if (val === SECRET_CODE) {
+          unlockAdminControls();
+        } else {
+          inp.value = '';
+          showToast('Clave no reconocida');
+        }
+      }
+
+      document.getElementById('brandCrestIcon').addEventListener('click', () => {
+        if (adminUnlocked) {
+          showToast('Controles reservados ya activos');
+          return;
+        }
+        const bar = document.getElementById('secretGateBar');
+        bar.classList.toggle('open');
+        if (bar.classList.contains('open')) {
+          setTimeout(() => document.getElementById('secretPassInput').focus(), 40);
+        }
+      });
+
+      document.getElementById('btnSubmitSecret').addEventListener('click', checkSecretPassword);
+      document.getElementById('secretPassInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          checkSecretPassword();
+        }
+      });
+
+      // =========================================================================
+      // AUDIO GÓTICO VICTORIANO (WEB AUDIO API)
+      // =========================================================================
+      let audioCtx = null;
+      let ambientTimer = null;
+      let ambientPlaying = false;
+      let daySynthTimer = null;
+      let daySynthPlaying = false;
+
+      function ensureAudioCtx() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        } catch (e) {}
+      }
+
+      function playMusicBoxNote(freq, duration = 1.8, volume = 0.07) {
+        try {
+          ensureAudioCtx();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+
+          const osc1 = audioCtx.createOscillator();
+          const gain1 = audioCtx.createGain();
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, now);
+
+          gain1.gain.setValueAtTime(0.0001, now);
+          gain1.gain.linearRampToValueAtTime(volume, now + 0.015);
+          gain1.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          const osc2 = audioCtx.createOscillator();
+          const gain2 = audioCtx.createGain();
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(freq * 2, now);
+
+          gain2.gain.setValueAtTime(0.0001, now);
+          gain2.gain.linearRampToValueAtTime(volume * 0.28, now + 0.01);
+          gain2.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.55);
+
+          osc1.connect(gain1);
+          osc2.connect(gain2);
+          gain1.connect(audioCtx.destination);
+          gain2.connect(audioCtx.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + duration);
+          osc2.stop(now + duration * 0.6);
+        } catch (e) {}
+      }
+
+      function playVelvetPad(freq, duration = 3.2, volume = 0.032) {
+        try {
+          ensureAudioCtx();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(360, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.6);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (e) {}
+      }
+
+      const GOTHIC_ARPEGGIO = [
+        { note: 440.00, bass: 110.00 },
+        { note: 523.25, bass: null },
+        { note: 659.25, bass: null },
+        { note: 587.33, bass: 146.83 },
+        { note: 659.25, bass: null },
+        { note: 493.88, bass: null },
+        { note: 523.25, bass: 130.81 },
+        { note: 440.00, bass: null },
+        { note: 415.30, bass: 103.83 },
+        { note: 493.88, bass: null },
+        { note: 659.25, bass: null },
+        { note: 440.00, bass: 110.00 }
+      ];
+
+      function toggleAmbientMusic() {
+        const btn = document.getElementById('btnAmbient');
+        const label = document.getElementById('ambientState');
+        if (ambientPlaying) {
+          clearInterval(ambientTimer);
+          ambientTimer = null;
+          ambientPlaying = false;
+          label.textContent = 'OFF';
+          btn.classList.remove('active');
+        } else {
+          ensureAudioCtx();
+          let step = 0;
+          const playStep = () => {
+            const item = GOTHIC_ARPEGGIO[step];
+            playMusicBoxNote(item.note, 2.1, 0.055);
+            if (item.bass) playVelvetPad(item.bass, 3.0, 0.028);
+            step = (step + 1) % GOTHIC_ARPEGGIO.length;
+          };
+          playStep();
+          ambientTimer = setInterval(playStep, 820);
+          ambientPlaying = true;
+          label.textContent = 'ON';
+          btn.classList.add('active');
+          showToast('Caja musical victoriana activada');
+        }
+      }
+
+      function stopDaySynth() {
+        if (daySynthTimer) {
+          clearInterval(daySynthTimer);
+          daySynthTimer = null;
+        }
+        daySynthPlaying = false;
+        const disc = document.getElementById('vinylDisc');
+        const btn = document.getElementById('btnPlayDayMusic');
+        if (disc) disc.classList.remove('spinning');
+        if (btn) {
+          btn.innerHTML = `<svg class="ui-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/></svg> Reproducir`;
+        }
+      }
+
+      function toRoman(num) {
+        const map = [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+        let res = '';
+        for (const [val, sym] of map) {
+          while (num >= val) { res += sym; num -= val; }
+        }
+        return res;
+      }
+
+      function renderAll() {
+        const maxDay = Math.max(1, Math.min(25, Number(state.currentDay) || 1));
+        document.getElementById('headerTitle').textContent = state.mainTitle;
+        document.getElementById('heroMainTitle').textContent = state.mainTitle;
+        document.getElementById('heroDedication').textContent = state.dedication;
+        document.getElementById('heroIntro').textContent = state.intro;
+        document.getElementById('relicCount').textContent = state.completedDays.length;
+        document.getElementById('previewState').textContent = state.previewAll ? 'ON' : 'OFF';
+        document.getElementById('btnPreview').classList.toggle('active', state.previewAll);
+
+        const grid = document.getElementById('calendarGrid');
+        grid.innerHTML = '';
+
+        state.days.forEach((item) => {
+          const unlocked = state.previewAll || item.day <= maxDay;
+          const completed = state.completedDays.includes(item.day);
+
+          const card = document.createElement('div');
+          card.className = 'day-arch' +
+            (unlocked ? ' unlocked' : ' locked') +
+            (completed ? ' completed' : '') +
+            (item.day >= 24 ? ' grand-day' : '');
+
+          const motifSvg = unlocked ? (SVG_MOTIFS[item.motif] || SVG_MOTIFS.rose) : SVG_MOTIFS.lock;
+
+          card.innerHTML = `
+            <svg class="arch-tracery" viewBox="0 0 160 220" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.1">
+              <path d="M6 214V82C6 36 80 6 80 6s74 30 74 76v132H6z"/>
+              <circle cx="80" cy="40" r="11"/>
+              <path d="M80 29v22M69 40h22"/>
+            </svg>
+            <div class="day-number">${item.day}</div>
+            <div class="day-emblem-wrap">${motifSvg}</div>
+            <div class="day-label">${unlocked ? item.title : 'Noche Sellada'}</div>
+            <div class="day-status">${completed ? '✦ Custodiado' : (unlocked ? 'Romper Sello' : 'Dic ' + item.day)}</div>
+          `;
+
+          card.addEventListener('click', () => {
+            if (!unlocked) {
+              playMusicBoxNote(185, 0.5, 0.05);
+              showToast(`Este sello abrirá el ${item.day} de diciembre (o activa Vista Previa)`);
+              return;
+            }
+            openDayModal(item.day);
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      // =========================================================================
+      // TRANSICIONES: APERTURA CENTRADA (~3.4s) Y CIERRE CON MURCIÉLAGOS (~6s)
+      // =========================================================================
+      let activeDayNum = 1;
+      let activeRitualFxCleanup = null;
+      let openingTimers = [];
+      let openingAnimFrame = null;
+      let closingTimers = [];
+      let closingAnimFrame = null;
+      let isClosingTransitionActive = false;
+
+      function clearRitualFx() {
+        if (typeof activeRitualFxCleanup === 'function') {
+          activeRitualFxCleanup();
+          activeRitualFxCleanup = null;
+        }
+      }
+
+      function clearOpeningTransition() {
+        openingTimers.forEach(t => clearTimeout(t));
+        openingTimers = [];
+        if (openingAnimFrame) {
+          cancelAnimationFrame(openingAnimFrame);
+          openingAnimFrame = null;
+        }
+        const ov = document.getElementById('gothicOpeningOverlay');
+        if (ov) {
+          ov.classList.remove('active', 'awakening', 'parting');
+          ov.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      function clearClosingTransition() {
+        closingTimers.forEach(t => clearTimeout(t));
+        closingTimers = [];
+        if (closingAnimFrame) {
+          cancelAnimationFrame(closingAnimFrame);
+          closingAnimFrame = null;
+        }
+        isClosingTransitionActive = false;
+        const ov = document.getElementById('gothicClosingOverlay');
+        if (ov) {
+          ov.classList.remove('active', 'closing-shutters', 'fading-out');
+          ov.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      function playOpeningTransition(onDone) {
+        clearOpeningTransition();
+        const ov = document.getElementById('gothicOpeningOverlay');
+        const canvas = document.getElementById('openingFxCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        ov.classList.add('active');
+        ov.setAttribute('aria-hidden', 'false');
+
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const particles = Array.from({ length: 78 }, () => {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 2.4 + 0.6;
+          return {
+            x: cx + (Math.random() - 0.5) * 80,
+            y: cy + (Math.random() - 0.5) * 80,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.4,
+            size: Math.random() * 4.5 + 2,
+            alpha: 1,
+            isGold: Math.random() > 0.45,
+            rot: Math.random() * Math.PI * 2
+          };
+        });
+
+        function renderOpeningFx() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.025;
+            p.rot += 0.03;
+            p.alpha -= 0.0042;
+            if (p.alpha <= 0) {
+              p.x = cx + (Math.random() - 0.5) * 60;
+              p.y = cy + (Math.random() - 0.5) * 60;
+              p.alpha = 0.9;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            if (p.isGold) {
+              ctx.fillStyle = '#f0cf88';
+              ctx.beginPath();
+              ctx.moveTo(0, -p.size);
+              ctx.lineTo(p.size * 0.65, 0);
+              ctx.lineTo(0, p.size);
+              ctx.lineTo(-p.size * 0.65, 0);
+              ctx.closePath();
+              ctx.fill();
+            } else {
+              ctx.fillStyle = '#c91838';
+              ctx.beginPath();
+              ctx.ellipse(0, 0, p.size * 1.25, p.size * 0.7, 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          });
+          openingAnimFrame = requestAnimationFrame(renderOpeningFx);
+        }
+        renderOpeningFx();
+
+        openingTimers.push(setTimeout(() => {
+          ov.classList.add('awakening');
+          playMusicBoxNote(523.25, 1.8, 0.08);
+        }, 120));
+
+        openingTimers.push(setTimeout(() => {
+          ov.classList.add('parting');
+          playMusicBoxNote(659.25, 2.0, 0.08);
+          playVelvetPad(146.83, 2.5, 0.035);
+        }, 1150));
+
+        openingTimers.push(setTimeout(() => {
+          clearOpeningTransition();
+          if (typeof onDone === 'function') onDone();
+        }, 3400));
+      }
+
+      function playClosingTransition(onClosed) {
+        if (isClosingTransitionActive) return;
+        isClosingTransitionActive = true;
+        stopDaySynth();
+        clearRitualFx();
+
+        const ov = document.getElementById('gothicClosingOverlay');
+        const canvas = document.getElementById('closingBatsCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        ov.classList.remove('fading-out');
+        ov.classList.add('active');
+        ov.setAttribute('aria-hidden', 'false');
+
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const maxRadius = Math.hypot(cx, cy) + 150;
+
+        function resetBatFromDepth(b, progress = 0) {
+          b.angle = b.angle + (Math.random() - 0.5) * 0.32;
+          b.depth = progress;
+          b.speed = 0.0054 + Math.random() * 0.0032;
+          b.swirlPhase = Math.random() * Math.PI * 2;
+          b.swirlFreq = 0.045 + Math.random() * 0.025;
+          b.glidePhase = Math.random() * Math.PI * 2;
+          b.trail = [];
+        }
+
+        const bats = Array.from({ length: 18 }, (_, i) => {
+          const bat = {
+            angle: (i / 18) * Math.PI * 2 + (Math.random() - 0.5) * 0.2,
+            depth: (i % 6) / 6,
+            speed: 0.0058,
+            swirlPhase: Math.random() * Math.PI * 2,
+            swirlFreq: 0.05,
+            glidePhase: Math.random() * Math.PI * 2,
+            trail: [],
+            isGoldHeart: i % 3 === 0,
+            x: cx,
+            y: cy,
+            scale: 0.25
+          };
+          resetBatFromDepth(bat, (i % 7) / 7);
+          return bat;
+        });
+
+        const ambientParticles = Array.from({ length: 58 }, () => ({
+          angle: Math.random() * Math.PI * 2,
+          depth: Math.random(),
+          speed: 0.0042 + Math.random() * 0.0045,
+          drift: (Math.random() - 0.5) * 0.011,
+          size: Math.random() * 3.8 + 1.8,
+          isGold: Math.random() > 0.42,
+          rot: Math.random() * Math.PI * 2
+        }));
+
+        // Trazos exactos de SVG_MOTIFS.bat
+        const batPaths = {
+          ears: new Path2D('M24 19l-2-4-1 4h6l-1-4-2 4z'),
+          leftWing: new Path2D('M21 21c-5-6-13-7-17-3 3 2 4 5 2 8 4-1 7 0 9 3 2-3 5-3 6-1'),
+          rightWing: new Path2D('M27 21c5-6 13-7 17-3-3 2-4 5-2 8-4-1-7 0-9 3-2-3-5-3-6-1'),
+          head: new Path2D('M27 23a3 3 0 1 0 -6 0a3 3 0 1 0 6 0')
+        };
+
+        function drawHeart(x, y, size, isGoldHeart, alpha = 1) {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(x, y);
+          ctx.scale(size, size);
+          ctx.fillStyle = isGoldHeart ? '#e6c785' : '#d91c3e';
+          ctx.strokeStyle = isGoldHeart ? '#8b0d24' : '#f0cf88';
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(0, 3.5);
+          ctx.bezierCurveTo(-6, -3.5, -12.5, 2, 0, 11.5);
+          ctx.bezierCurveTo(12.5, 2, 6, -3.5, 0, 3.5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function drawBat(b) {
+          const depthEase = Math.pow(b.depth, 1.38);
+          const alpha = Math.min(1, b.depth * 2.2) * (b.depth > 0.88 ? Math.max(0.15, (1 - b.depth) * 7.5) : 1);
+
+          for (let t = 0; t < b.trail.length; t++) {
+            const pt = b.trail[t];
+            const ratio = (t + 1) / b.trail.length;
+            ctx.save();
+            ctx.globalAlpha = ratio * alpha * 0.24;
+            ctx.fillStyle = b.isGoldHeart ? '#e6c785' : '#c91838';
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y + 12 * b.scale, 2.3 * b.scale * ratio, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          const glideY = Math.sin(b.glidePhase) * 1.4;
+          const bankTilt = Math.cos(b.glidePhase) * 0.06;
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(b.x, b.y + glideY);
+          ctx.rotate(bankTilt);
+          ctx.scale(b.scale, b.scale);
+
+          ctx.translate(-24, -23);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          ctx.fillStyle = '#e6c785';
+          ctx.fill(batPaths.ears);
+
+          ctx.strokeStyle = '#e6c785';
+          ctx.lineWidth = 1.75;
+          ctx.stroke(batPaths.leftWing);
+          ctx.stroke(batPaths.rightWing);
+
+          ctx.fillStyle = '#19060d';
+          ctx.strokeStyle = '#e6c785';
+          ctx.lineWidth = 1.65;
+          ctx.fill(batPaths.head);
+          ctx.stroke(batPaths.head);
+
+          ctx.restore();
+
+          drawHeart(b.x, b.y + 14 * b.scale, 0.52 + depthEase * 0.88, b.isGoldHeart, alpha);
+        }
+
+        function renderClosingBats() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          ambientParticles.forEach(p => {
+            p.depth += p.speed;
+            p.angle += p.drift;
+            p.rot += 0.025;
+            if (p.depth > 1.08) {
+              p.depth = 0.02;
+              p.angle = Math.random() * Math.PI * 2;
+            }
+            const spread = Math.pow(p.depth, 1.35) * maxRadius;
+            const px = cx + Math.cos(p.angle) * spread;
+            const py = cy + Math.sin(p.angle) * spread * 0.85;
+            const pScale = 0.25 + Math.pow(p.depth, 1.3) * 1.75;
+            const pAlpha = Math.min(0.88, p.depth * 1.8) * (p.depth > 0.9 ? Math.max(0, (1.08 - p.depth) * 5.5) : 1);
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, pAlpha);
+            ctx.translate(px, py);
+            ctx.rotate(p.rot);
+            ctx.scale(pScale, pScale);
+            if (p.isGold) {
+              ctx.fillStyle = '#f0cf88';
+              ctx.beginPath();
+              ctx.moveTo(0, -p.size);
+              ctx.lineTo(p.size * 0.65, 0);
+              ctx.lineTo(0, p.size);
+              ctx.lineTo(-p.size * 0.65, 0);
+              ctx.closePath();
+              ctx.fill();
+            } else {
+              ctx.fillStyle = '#c91838';
+              ctx.beginPath();
+              ctx.ellipse(0, 0, p.size * 1.25, p.size * 0.7, 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          });
+
+          bats.forEach(b => {
+            b.depth += b.speed;
+            b.swirlPhase += b.swirlFreq;
+            b.glidePhase += 0.12;
+
+            if (b.depth >= 1.05) {
+              resetBatFromDepth(b, 0.02);
+            }
+
+            const perspective = Math.pow(b.depth, 1.42);
+            const radius = perspective * maxRadius * 0.88;
+            const lateralWave = Math.sin(b.swirlPhase) * (10 + perspective * 42);
+            const perpAngle = b.angle + Math.PI / 2;
+
+            b.x = cx + Math.cos(b.angle) * radius + Math.cos(perpAngle) * lateralWave;
+            b.y = cy + Math.sin(b.angle) * radius * 0.86 + Math.sin(perpAngle) * lateralWave * 0.75;
+            b.scale = 0.22 + perspective * 2.15;
+
+            b.trail.push({ x: b.x, y: b.y });
+            if (b.trail.length > 8) b.trail.shift();
+
+            drawBat(b);
+          });
+
+          closingAnimFrame = requestAnimationFrame(renderClosingBats);
+        }
+
+        renderClosingBats();
+        playMusicBoxNote(392.00, 2.2, 0.065);
+        playVelvetPad(98.00, 3.6, 0.03);
+
+        closingTimers.push(setTimeout(() => {
+          ov.classList.add('closing-shutters');
+          playMusicBoxNote(329.63, 2.2, 0.06);
+        }, 350));
+
+        closingTimers.push(setTimeout(() => {
+          ov.classList.add('fading-out');
+        }, 4900));
+
+        closingTimers.push(setTimeout(() => {
+          clearClosingTransition();
+          document.getElementById('dayModal').classList.remove('open');
+          document.getElementById('revealedContent').classList.remove('visible', 'parchment-unroll');
+          if (typeof onClosed === 'function') onClosed();
+        }, 6000));
+      }
+
+      function renderUniqueFeature(item) {
+        const uf = item.uniqueFeature || {};
+        document.getElementById('uniqueFeatureTag').textContent = uf.tag || 'DETALLE SINGULAR DE LA NOCHE';
+        document.getElementById('uniqueFeatureTitle').textContent = uf.title || '';
+        const bodyEl = document.getElementById('uniqueFeatureBody');
+        if (Array.isArray(uf.songs) && uf.songs.length > 0) {
+          bodyEl.innerHTML = `<ul class="song-dedication-list">${
+            uf.songs.map(s => `<li class="song-dedication-item">${s}</li>`).join('')
+          }</ul>`;
+        } else {
+          bodyEl.textContent = uf.text || '';
+        }
+      }
+
+      function openDayModal(dayNum) {
+        clearOpeningTransition();
+        clearClosingTransition();
+        stopDaySynth();
+
+        activeDayNum = dayNum;
+        const item = state.days.find(d => d.day === dayNum);
+        if (!item) return;
+
+        document.getElementById('modalDayBadge').textContent = `NOCHE ${toRoman(item.day)} • ${item.day} DE DICIEMBRE`;
+        document.getElementById('modalDayTitle').textContent = item.title;
+        document.getElementById('modalLetterText').textContent = item.letter;
+        document.getElementById('modalSignature').textContent = state.signature;
+        document.getElementById('modalSongTitle').textContent = item.songName || 'Nocturno en Carmesí';
+        document.getElementById('modalRelicIcon').innerHTML = SVG_MOTIFS[item.relicMotif] || SVG_MOTIFS.crown;
+        document.getElementById('modalRelicName').textContent = item.relicName;
+        document.getElementById('modalRewardText').textContent = item.reward;
+
+        renderUniqueFeature(item);
+
+        const photoWrapper = document.getElementById('modalPhotoWrapper');
+        const photoEl = document.getElementById('modalPhoto');
+        if (item.imageUrl && item.imageUrl.trim() !== '') {
+          photoEl.src = item.imageUrl;
+          photoWrapper.style.display = 'block';
+        } else {
+          photoWrapper.style.display = 'none';
+        }
+
+        setupMusicEmbed(item);
+
+        const alreadyDone = state.completedDays.includes(dayNum);
+        const gameStage = document.getElementById('gameStage');
+        const revealed = document.getElementById('revealedContent');
+        revealed.classList.remove('parchment-unroll');
+
+        if (alreadyDone) {
+          gameStage.style.display = 'none';
+          revealed.classList.add('visible');
+        } else {
+          gameStage.style.display = 'block';
+          revealed.classList.remove('visible');
+          buildUniqueRitual(item);
+        }
+
+        document.getElementById('dayModal').classList.add('open');
+      }
+
+      function completeCurrentDay() {
+        if (!state.completedDays.includes(activeDayNum)) {
+          state.completedDays.push(activeDayNum);
+          saveState();
+          renderAll();
+        }
+        document.getElementById('gameStage').style.display = 'none';
+
+        playOpeningTransition(() => {
+          const revealed = document.getElementById('revealedContent');
+          revealed.classList.add('visible');
+          revealed.classList.remove('parchment-unroll');
+          void revealed.offsetWidth;
+          revealed.classList.add('parchment-unroll');
+          showToast('Pergamino y reliquia revelados');
+        });
+      }
+
+      // =========================================================================
+      // 25 RITUALES ÚNICOS, PROGRESIVOS Y DINÁMICOS (DÍAS 1 AL 25)
+      // =========================================================================
+      function createRitualVisual(box, svgInner, badgeText = '') {
+        clearRitualFx();
+        const wrap = document.createElement('div');
+        wrap.className = 'ritual-anim-stage';
+        wrap.innerHTML = `
+          <svg class="ritual-svg-layer" viewBox="0 0 440 165" fill="none" stroke="currentColor" stroke-width="1.5">
+            ${svgInner}
+          </svg>
+          <canvas class="ritual-fx-canvas"></canvas>
+          ${badgeText ? `<div id="ritualLiveCaption" style="position:absolute;bottom:6px;right:10px;z-index:4;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-light);background:rgba(8,3,6,0.75);padding:2px 8px;border-radius:3px;border:1px solid rgba(197,160,89,0.3);">${badgeText}</div>` : ''}
+        `;
+        box.appendChild(wrap);
+
+        const fxCanvas = wrap.querySelector('.ritual-fx-canvas');
+        const fctx = fxCanvas.getContext('2d');
+        fxCanvas.width = 440;
+        fxCanvas.height = 165;
+
+        const sparks = [];
+        let animId = null;
+
+        function spawnSparks(x, y, count = 16, colorType = 'mixed') {
+          for (let i = 0; i < count; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = Math.random() * 2.5 + 0.6;
+            sparks.push({
+              x, y,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 0.4,
+              life: 1,
+              decay: Math.random() * 0.025 + 0.018,
+              r: Math.random() * 2.5 + 1.1,
+              isCrimson: colorType === 'crimson' ? true : (colorType === 'mixed' ? Math.random() > 0.45 : false)
+            });
+          }
+        }
+
+        function tickFx() {
+          fctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const s = sparks[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vy += 0.035;
+            s.life -= s.decay;
+            if (s.life <= 0) {
+              sparks.splice(i, 1);
+              continue;
+            }
+            fctx.save();
+            fctx.globalAlpha = Math.max(0, s.life);
+            fctx.fillStyle = s.isCrimson ? '#e01e43' : '#f0cf88';
+            fctx.beginPath();
+            fctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            fctx.fill();
+            fctx.restore();
+          }
+          animId = requestAnimationFrame(tickFx);
+        }
+        tickFx();
+
+        activeRitualFxCleanup = () => {
+          if (animId) cancelAnimationFrame(animId);
+        };
+
+        return {
+          svg: wrap.querySelector('.ritual-svg-layer'),
+          caption: wrap.querySelector('#ritualLiveCaption'),
+          spawnSparks
+        };
+      }
+
+      function setWhisper(text) {
+        const w = document.getElementById('ritualWhisper');
+        if (w) w.textContent = text;
+      }
+
+      function buildUniqueRitual(item) {
+        const inst = document.getElementById('gameInstruction');
+        const box = document.getElementById('gameContainer');
+        box.innerHTML = '';
+        clearRitualFx();
+        setWhisper('La noche aguarda tu gesto...');
+
+        const day = item.gameType;
+
+        if (day === 1) {
+          let taps = 0;
+          inst.textContent = 'Día 1 • Rompe el sello de lacre con 3 pulsaciones:';
+          const vis = createRitualVisual(box, `
+            <circle cx="220" cy="82" r="46" stroke="#e6c785" fill="rgba(139,13,36,0.28)"/>
+            <path id="c1" d="M220 36 L210 66 L228 84 L204 114" stroke="#f0cf88" stroke-width="2" opacity="0"/>
+            <path id="c2" d="M174 72 L204 82 L228 84 L262 102" stroke="#ff3b5c" stroke-width="2" opacity="0"/>
+            <path id="c3" d="M242 40 L226 70 L248 96 L236 128" stroke="#f0cf88" stroke-width="2.2" opacity="0"/>
+          `, 'Sello 0/3');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'wax-seal-btn';
+          btn.innerHTML = `<div style="width:52px;height:52px;">${SVG_MOTIFS.rose}</div>`;
+          btn.addEventListener('click', () => {
+            taps++;
+            playMusicBoxNote(340 + taps * 90, 0.9, 0.08);
+            const el = vis.svg.querySelector(`#c${taps}`);
+            if (el) el.setAttribute('opacity', '1');
+            if (vis.caption) vis.caption.textContent = `Sello ${taps}/3`;
+            setWhisper(['El lacre cede con un chasquido suave...', 'La cera tibia deja pasar un hilo de oro...', 'El umbral cede ante tu pulso.'][taps - 1] || '');
+            vis.spawnSparks(220, 82, 20, 'mixed');
+            if (taps >= 3) setTimeout(completeCurrentDay, 350);
+          });
+          box.appendChild(btn);
+        } else if (day === 2) {
+          inst.textContent = 'Día 2 • Enciende las 4 velas en orden de izquierda a derecha:';
+          const vis = createRitualVisual(box, [110, 183, 257, 330].map((x, i) => `
+            <rect x="${x - 5}" y="95" width="10" height="36" stroke="#c5a059"/>
+            <circle id="v${i}" cx="${x}" cy="80" r="7" fill="rgba(240,207,136,0.12)" stroke="none"/>
+          `).join(''), 'Velas 0/4');
+          const grid = document.createElement('div');
+          grid.className = 'interactive-grid';
+          let step = 0;
+          for (let i = 0; i < 4; i++) {
+            const tile = document.createElement('div');
+            tile.className = 'rune-tile';
+            tile.innerHTML = SVG_MOTIFS.candelabra;
+            tile.addEventListener('click', () => {
+              if (i !== step) {
+                step = 0;
+                grid.querySelectorAll('.rune-tile').forEach(t => t.classList.remove('lit'));
+                [0,1,2,3].forEach(k => vis.svg.querySelector(`#v${k}`)?.setAttribute('fill', 'rgba(240,207,136,0.12)'));
+                setWhisper('La brisa apagó la secuencia: comienza desde la primera vela.');
+                return;
+              }
+              tile.classList.add('lit');
+              vis.svg.querySelector(`#v${i}`)?.setAttribute('fill', '#ff4d6d');
+              playMusicBoxNote(392 + step * 65, 1.0, 0.07);
+              step++;
+              if (vis.caption) vis.caption.textContent = `Velas ${step}/4`;
+              setWhisper(`Llama ${step} despierta en la penumbra.`);
+              vis.spawnSparks(110 + i * 73, 80, 16, 'mixed');
+              if (step === 4) setTimeout(completeCurrentDay, 350);
+            });
+            grid.appendChild(tile);
+          }
+          box.appendChild(grid);
+        } else if (day === 3) {
+          inst.textContent = 'Día 3 • Conecta las 5 esferas en orden I → II → III → IV → V:';
+          const coords = [{x:80,y:108},{x:150,y:54},{x:220,y:104},{x:290,y:52},{x:360,y:106}];
+          const vis = createRitualVisual(box, coords.map((c, idx) =>
+            `<circle id="st${idx}" cx="${c.x}" cy="${c.y}" r="5" fill="#c5a059"/>`
+          ).join(''), 'Esferas 0/5');
+          const grid = document.createElement('div');
+          grid.className = 'interactive-grid';
+          let next = 1;
+          [4, 1, 5, 2, 3].forEach(num => {
+            const tile = document.createElement('div');
+            tile.className = 'rune-tile';
+            tile.innerHTML = `<span class="gothic-font">${toRoman(num)}</span>`;
+            tile.addEventListener('click', () => {
+              if (num === next) {
+                tile.classList.add('lit');
+                const curr = coords[num - 1];
+                vis.svg.querySelector(`#st${num - 1}`)?.setAttribute('fill', '#ff3b5c');
+                if (num > 1) {
+                  const prev = coords[num - 2];
+                  const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                  ln.setAttribute('x1', prev.x); ln.setAttribute('y1', prev.y);
+                  ln.setAttribute('x2', curr.x); ln.setAttribute('y2', curr.y);
+                  ln.setAttribute('stroke', '#f0cf88'); ln.setAttribute('stroke-width', '2');
+                  vis.svg.appendChild(ln);
+                }
+                playMusicBoxNote(400 + num * 70, 1.0, 0.07);
+                if (vis.caption) vis.caption.textContent = `Esferas ${num}/5`;
+                setWhisper(`Trazo ${toRoman(num)} trazado entre las sombras.`);
+                vis.spawnSparks(curr.x, curr.y, 16, 'gold');
+                next++;
+                if (next > 5) setTimeout(completeCurrentDay, 350);
+              } else {
+                setWhisper('Busca el siguiente número romano en orden.');
+              }
+            });
+            grid.appendChild(tile);
+          });
+          box.appendChild(grid);
+        } else if (day === 4) {
+          let clears = 0;
+          inst.textContent = 'Día 4 • Disipa la bruma del espejo con 5 toques:';
+          const vis = createRitualVisual(box, `
+            <ellipse cx="220" cy="82" rx="74" ry="56" stroke="#e6c785" stroke-width="2" fill="rgba(139,13,36,0.22)"/>
+            <rect id="mist4" x="144" y="24" width="152" height="116" fill="rgba(220,215,230,0.65)" opacity="1"/>
+          `, 'Claridad 0%');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-crimson';
+          btn.textContent = 'Pasar el paño de seda';
+          btn.addEventListener('click', () => {
+            clears++;
+            playMusicBoxNote(420 + clears * 65, 0.9, 0.07);
+            vis.svg.querySelector('#mist4')?.setAttribute('opacity', String(Math.max(0, 1 - clears * 0.2)));
+            if (vis.caption) vis.caption.textContent = `Claridad ${clears * 20}%`;
+            setWhisper('La bruma se aparta y devuelve un destello limpio.');
+            vis.spawnSparks(220, 82, 16, 'gold');
+            if (clears >= 5) setTimeout(completeCurrentDay, 350);
+          });
+          box.appendChild(btn);
+        } else if (day === 5) {
+          let turns = 0;
+          inst.textContent = 'Día 5 • Gira la llave de cuerda 5 veces para despertar la melodía:';
+          const vis = createRitualVisual(box, `
+            <circle id="gear5" cx="220" cy="82" r="38" stroke="#f0cf88" stroke-dasharray="8 5" style="transform-origin:220px 82px;transition:transform 0.35s;"/>
+            <circle cx="220" cy="82" r="14" stroke="#ff3b5c"/>
+          `, 'Cuerda 0/5');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-crimson';
+          btn.textContent = 'Girar llave de bronce';
+          btn.addEventListener('click', () => {
+            turns++;
+            playMusicBoxNote(330 + turns * 75, 1.1, 0.07);
+            const g = vis.svg.querySelector('#gear5');
+            if (g) g.style.transform = `rotate(${turns * 72}deg)`;
+            if (vis.caption) vis.caption.textContent = `Cuerda ${turns}/5`;
+            setWhisper('Los engranajes giran con un murmullo metálico.');
+            vis.spawnSparks(220, 82, 16, 'gold');
+            if (turns >= 5) setTimeout(completeCurrentDay, 350);
+          });
+          box.appendChild(btn);
+        } else if (day === 6) {
+          inst.textContent = 'Día 6 • Descubre los 3 arcanos del salón nocturno:';
+          const vis = createRitualVisual(box, `
+            <circle cx="130" cy="82" r="24" stroke="rgba(230,199,133,0.4)"/>
+            <circle cx="220" cy="82" r="30" stroke="rgba(201,24,56,0.5)"/>
+            <circle cx="310" cy="82" r="24" stroke="rgba(230,199,133,0.4)"/>
+          `, 'Arcanos 0/3');
+          const grid = document.createElement('div');
+          grid.className = 'interactive-grid';
+          const icons = [SVG_MOTIFS.moon, SVG_MOTIFS.rose, SVG_MOTIFS.crown];
+          let done = 0;
+          icons.forEach((svgIc, i) => {
+            const tile = document.createElement('div');
+            tile.className = 'rune-tile';
+            tile.innerHTML = SVG_MOTIFS.astrolabe;
+            tile.addEventListener('click', () => {
+              if (tile.classList.contains('lit')) return;
+              tile.classList.add('lit');
+              tile.innerHTML = svgIc;
+              done++;
+              playMusicBoxNote(440 + done * 80, 1.0, 0.07);
+              if (vis.caption) vis.caption.textContent = `Arcanos ${done}/3`;
+              setWhisper('Un símbolo antiguo cobra sentido ante tus ojos.');
+              vis.spawnSparks([130, 220, 310][i], 82, 18, 'mixed');
+              if (done === 3) setTimeout(completeCurrentDay, 350);
+            });
+            grid.appendChild(tile);
+          });
+          box.appendChild(grid);
+        } else if (day === 7) {
+          let drops = 0;
+          inst.textContent = 'Día 7 • Colma el cáliz con 6 ofrendas de luz:';
+          const vis = createRitualVisual(box, `
+            <path d="M185 38h70l-6 44c-4 18-16 26-29 26s-25-8-29-26l-6-44z" stroke="#e6c785"/>
+            <rect id="chaliceFill" x="192" y="102" width="56" height="0" fill="rgba(201,24,56,0.55)"/>
+          `, 'Nivel 0/6');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-crimson';
+          btn.textContent = 'Verter gota en el cáliz';
+          btn.addEventListener('click', () => {
+            drops++;
+            playMusicBoxNote(360 + drops * 55, 0.9, 0.07);
+            const fill = vis.svg.querySelector('#chaliceFill');
+            if (fill) {
+              const h = drops * 10;
+              fill.setAttribute('y', String(104 - h));
+              fill.setAttribute('height', String(h));
+            }
+            if (vis.caption) vis.caption.textContent = `Nivel ${drops}/6`;
+            setWhisper('El cáliz recoge cada gota con calidez.');
+            vis.spawnSparks(220, 75, 14, 'crimson');
+            if (drops >= 6) setTimeout(completeCurrentDay, 350);
+          });
+          box.appendChild(btn);
+        } else if (day === 8) {
+          inst.textContent = 'Día 8 • Ilumina los 6 pétalos de cristal del rosetón:';
+          const vis = createRitualVisual(box, `
+            <circle cx="220" cy="82" r="46" stroke="#e6c785"/>
+            <circle cx="220" cy="82" r="14" stroke="#ff3b5c"/>
+          `, 'Cristales 0/6');
+          const grid = document.createElement('div');
+          grid.className = 'interactive-grid';
+          let count = 0;
+          for (let i = 0; i < 6; i++) {
+            const tile = document.createElement('div');
+            tile.className = 'rune-tile';
+            tile.innerHTML = SVG_MOTIFS.cathedral;
+            tile.addEventListener('click', () => {
+              if (tile.classList.contains('lit')) return;
+              tile.classList.add('lit');
+              count++;
+              playMusicBoxNote(380 + count * 60, 1.0, 0.07);
+              const ang = (i * 60) * Math.PI / 180;
+              const ray = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+              ray.setAttribute('x1', '220'); ray.setAttribute('y1', '82');
+              ray.setAttribute('x2', String(220 + Math.cos(ang) * 44));
+              ray.setAttribute('y2', String(82 + Math.sin(ang) * 44));
+              ray.setAttribute('stroke', '#f0cf88'); ray.setAttribute('stroke-width', '2');
+              vis.svg.appendChild(ray);
+              if (vis.caption) vis.caption.textContent = `Cristales ${count}/6`;
+              setWhisper('La luz atraviesa un nuevo fragmento del vitral.');
+              vis.spawnSparks(220 + Math.cos(ang) * 30, 82 + Math.sin(ang) * 30, 15, 'mixed');
+              if (count === 6) setTimeout(completeCurrentDay, 350);
+            });
+            grid.appendChild(tile);
+          }
+          box.appendChild(grid);
+        } else if (day === 9) {
+          inst.textContent = 'Día 9 • Recoge 6 rosas sin tocar dos veces la misma ficha:';
+          const vis = createRitualVisual(box, `
+            <ellipse cx="220" cy="116" rx="92" ry="18" stroke="rgba(230,199,133,0.45)"/>
+          `, 'Rosas 0/6');
+          const grid = document.createElement('div');
+          grid.className = 'interactive-grid';
+          const picked = new Set();
+          for (let i = 0; i < 6; i++) {
+            const tile = document.createElement('div');
+            tile.className = 'rune-tile';
+            tile.innerHTML = SVG_MOTIFS.rose;
+            tile.addEventListener('click', () => {
+              if (picked.has(i)) {
+                picked.clear();
+                grid.querySelectorAll('.rune-tile').forEach(t => t.classList.remove('lit'));
+                playMusicBoxNote(190, 0.5, 0.05);
+                if (vis.caption) vis.caption.textContent = 'Rosas 0/6';
+                setWhisper('Esa rosa ya había sido tocada; el ramo vuelve a empezar.');
+                return;
+              }
+              picked.add(i);
+              tile.classList.add('lit');
+              playMusicBoxNote(430 + picked.size * 55, 0.9, 0.07);
+              if (vis.caption) vis.caption.textContent = `Rosas ${picked.size}/6`;
+              setWhisper(`Rosa ${picked.size} reunida con suavidad.`);
+              vis.spawnSparks(130 + i * 36, 82, 15, 'crimson');
+              if (picked.size === 6) setTimeout(completeCurrentDay, 350);
+            });
+            grid.appendChild(tile);
+          }
+          box.appendChild(grid);
+        } else if (day === 10) {
+          inst.textContent = 'Día 10 • Lleva la arena dorada hasta el 100% del reloj:';
+          const vis = createRitualVisual(box, `
+            <path d="M185 30h70M185 134h70M195 30c0 26 25 34 25 52s-25 26-25 52M245 30c0 26-25 34-25 52s25 26 25 52" stroke="#e6c785"/>
+            <circle id="sandDot10" cx="220" cy="38" r="5" fill="#ff3b5c"/>
+          `, 'Arena 0%');
+          const slider = document.createElement('input');
+          slider.type = 'range'; slider.min = '0'; slider.max = '100'; slider.value = '0';
+          slider.style.cssText = 'width:82%;max-width:340px;accent-color:#c91838;margin:10px 0;cursor:pointer;';
+          slider.addEventListener('input', () => {
+            const v = Number(slider.value);
+            vis.svg.querySelector('#sandDot10')?.setAttribute('cy', String(38 + (v / 100) * 88));
+            if (vis.caption) vis.caption.textContent = `Arena ${v}%`;
+            setWhisper(v < 50 ? 'La arena desciende por el cuello de vidrio...' : 'Casi completa la medida de esta noche...');
+            if (v % 20 === 0) vis.spawnSparks(220, 82, 10, 'gold');
+            if (v >= 99) {
+              vis.spawnSparks(220, 82, 30, 'mixed');
+              setTimeout(completeCurrentDay, 250);
+            }
+          });
+          box.appendChild(slider);
+        } else if (day === 11) {
+          inst.textContent = 'Día 11 • Ajusta los 4 cilindros de bronce para leer A - M - O - R:';
+          const vis = createRitualVisual(box, `
+            <rect x="90" y="50" width="260" height="64" rx="5" stroke="#c5a059" fill="rgba(26,9,16,0.85)"/>
+          `, 'Clave: ? - ? - ? - ?');
+          const target = ['A', 'M', 'O', 'R'];
+          const alpha = ['A', 'C', 'E', 'L', 'M', 'O', 'R', 'T'];
+          const pos = [1, 2, 3, 4];
+          const wrap = document.createElement('div');
+          wrap.style.margin = '10px 0';
+          target.forEach((_, idx) => {
+            const w = document.createElement('div');
+            w.className = 'cryptex-wheel';
+            const up = document.createElement('button');
+            up.type = 'button'; up.className = 'btn-victorian'; up.textContent = '▲';
+            const disp = document.createElement('div');
+            disp.className = 'cryptex-letter'; disp.textContent = alpha[pos[idx]];
+            up.addEventListener('click', () => {
+              pos[idx] = (pos[idx] + 1) % alpha.length;
+              disp.textContent = alpha[pos[idx]];
+              playMusicBoxNote(360 + idx * 50, 0.7, 0.06);
+              const word = pos.map(i => alpha[i]).join('');
+              if (vis.caption) vis.caption.textContent = `Clave: ${word.split('').join(' - ')}`;
+              setWhisper('Los discos giran buscando la palabra secreta.');
+              vis.spawnSparks(122 + idx * 65, 82, 12, 'gold');
+              if (word === 'AMOR') {
+                vis.spawnSparks(220, 82, 32, 'mixed');
+                setTimeout(completeCurrentDay, 320);
+              }
+            });
+            w.append(up, disp);
+            wrap.appendChild(w);
+          });
+          box.appendChild(wrap);
+        } else if (day === 12) {
+          let petals = 0;
+          inst.textContent = 'Día 12 • Despliega los 6 pétalos de la rosa de medianoche:';
+          const vis = createRitualVisual(box, `
+            <circle id="roseCore12" cx="220" cy="82" r="12" stroke="#f0cf88" fill="rgba(201,24,56,0.45)"/>
+          `, 'Pétalos 0/6');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-crimson';
+          btn.textContent = 'Abrir siguiente pétalo';
+          btn.addEventListener('click', () => {
+            if (petals >= 6) return;
+            const ang = (petals * 60) * Math.PI / 180;
+            const ell = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+            ell.setAttribute('cx', String(220 + Math.cos(ang) * 26));
+            ell.setAttribute('cy', String(82 + Math.sin(ang) * 26));
+            ell.setAttribute('rx', '16'); ell.setAttribute('ry', '9');
+            ell.setAttribute('stroke', '#e6c785'); ell.setAttribute('fill', 'rgba(139,13,36,0.38)');
+            vis.svg.appendChild(ell);
+            petals++;
+            playMusicBoxNote(390 + petals * 60, 1.0, 0.07);
+            if (vis.caption) vis.caption.textContent = `Pétalos ${petals}/6`;
+            setWhisper('La flor despliega su corola en la penumbra.');
+            vis.spawnSparks(220 + Math.cos(ang) * 26, 82 + Math.sin(ang) * 26, 16, 'crimson');
+            if (petals === 6) setTimeout(completeCurrentDay, 350);
+          });
+          box.appendChild(btn);
+        } else if (day === 13) {
+          let hits = 0;
+          inst.textContent = 'Día 13 • Pulsa 5 veces para marcar el compás del péndulo:';
+          const vis = createRitualVisual(box, `
+            <line x1="150" y1="16" x2="290" y2="16" stroke="#c5a059"/>
+            <g class="pendulum-arm">
+              <line x1="220" y1="16" x2="220" y2="112" stroke="#e6c785"/>
+              <circle cx="220" cy="118" r="13" fill="rgba(139,13,36,0.7)" stroke="#f0cf88"/>
+            </g>
+          `, 'Compases 0/5');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-crimson';
+          btn.textContent = 'Marcar oscilación';
+          btn.addEventListener('click', () => {
+            hits++;
+            playMusicBoxNote(410 + hits * 65, 0.9, 0.07);
+            if (vis.caption) vis.caption.textContent = `Compases ${hits}/5`;
+            setWhisper('El péndulo responde con un tañido grave.');
+            vis.spawnSparks(220, 118, 16, 'gold');
+            if (hits >= 5) setTimeout(completeCurrentDay, 350);
+          });
+          box.appendChild(btn);
+        } else if (day === 14) {
+          inst.textContent = 'Día 14 • Haz sonar los 6 tubos del órgano de la catedral:';
+          const vis = createRitualVisual(box, [135, 169, 203, 237, 271, 305].map((x, i) =>
+            `<rect id="org${i}" x="${x - 8}" y="${34 + i * 3}" width="16" height="${96 - i * 3}" stroke="#e6c785" fill="rgba(139,13,36,0.18)"/>`
+          ).join(''), 'Tubos 0/6');
+          const grid = document.createElement('div');
+          grid.className = 'interactive-grid';
+          const notes = [293.66, 329.63, 392.00, 440.00, 523.25, 587.33];
+          const pressed = new Set();
+          notes.forEach((freq, idx) => {
+            const tile = document.createElement('div');
+            tile.className = 'rune-tile';
+            tile.innerHTML = SVG_MOTIFS.cathedral;
+            tile.addEventListener('click', () => {
+              tile.classList.add('lit');
+              vis.svg.querySelector(`#org${idx}`)?.setAttribute('fill', 'rgba(201,24,56,0.65)');
+              pressed.add(idx);
+              playMusicBoxNote(freq, 1.3, 0.08);
+              playVelvetPad(freq / 2, 1.8, 0.03);
+              if (vis.caption) vis.caption.textContent = `Tubos ${pressed.size}/6`;
+              setWhisper('Una voz profunda vibra entre los arcos.');
+              vis.spawnSparks(135 + idx * 34, 70, 15, 'gold');
+              if (pressed.size === 6) setTimeout(completeCurrentDay, 380);
+            });
+            grid.appendChild(tile);
+          });
+          box.appendChild(grid);
+        } else if (day === 15) {
+          inst.textContent = 'Día 15 • Libera los 4 pestillos que guardan el camafeo:';
+          const vis = createRitualVisual(box, `
+            <path d="M220 34c-26-20-58 2-58 32 0 34 58 68 58 68s58-34 58-68c0-30-32-52-58-32z" stroke="#f0cf88" fill="rgba(139,13,36,0.25)"/>
+          `, 'Pestillos 0/4');
+          const grid = document.createElement('div');
+          grid.className = 'interactive-grid';
+          let openCount = 0;
+          for (let i = 0; i < 4; i++) {
+            const tile = document.createElement('div');
+            tile.className = 'rune-tile';
+            tile.innerHTML = SVG_MOTIFS.key;
+            tile.addEventListener('click', () => {
+              if (tile.classList.contains('lit')) return;
+              tile.classList.add('lit');
+              openCount++;
+              playMusicBoxNote(440 + openCount * 75, 1.0, 0.07);
+              if (vis.caption) vis.caption.textContent = `Pestillos ${openCount}/4`;
+              setWhisper('El broche cede con un clic delicado.');
+              vis.spawnSparks(220, 82, 18, 'gold');
+              if (openCount === 4) setTimeout(completeCurrentDay, 350);
+            });
+            grid.appendChild(tile);
+          }
+          box.appendChild(grid);
+        } else if (day === 16) {
+          inst.textContent = 'Día 16 • Enciende los 6 faroles del sendero invernal:';
+          const vis = createRitualVisual(box, `
+            <path d="M55 122 Q220 65 385 122" stroke="rgba(230,199,133,0.45)" stroke-dasharray="5 4"/>
+          `, 'Faroles 0/6');
+          const grid = document.createElement('div');
+          grid.className = 'interactive-grid';
+          let lit = 0;
+          for (let i = 0; i < 6; i++) {
+            const tile = document.createElement('div');
+            tile.className = 'rune-tile';
+            tile.innerHTML = SVG_MOTIFS.candelabra;
+            tile.addEventListener('click', () => {
+              if (tile.classList.contains('lit')) return;
+              tile.classList.add('lit');
+              lit++;
+              playMusicBoxNote(370 + lit * 65, 1.0, 0.07);
+              const fx = 70 + i * 60;
+              const fy = 105 - Math.sin((i / 5) * Math.PI) * 35;
+              const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+              dot.setAttribute('cx', String(fx)); dot.setAttribute('cy', String(fy));
+              dot.setAttribute('r', '7'); dot.setAttribute('fill', '#ff4d6d');
+              vis.svg.appendChild(dot);
+              if (vis.caption) vis.caption.textContent = `Faroles ${lit}/6`;
+              setWhisper('El sendero cobra luz paso a paso.');
+              vis.spawnSparks(fx, fy, 16, 'mixed');
+              if (lit === 6) setTimeout(completeCurrentDay, 350);
+            });
+            grid.appendChild(tile);
+          }
+          box.appendChild(grid);
+        } else if (day === 17) {
+          let pages = 0;
+          inst.textContent = 'Día 17 • Pasa y sella 5 páginas del grimorio de la noche:';
+          const vis = createRitualVisual(box, `
+            <rect x="155" y="34" width="130" height="98" rx="3" stroke="#e6c785" fill="rgba(26,9,16,0.7)"/>
+            <line x1="220" y1="34" x2="220" y2="132" stroke="#c5a059"/>
+          `, 'Páginas 0/5');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-crimson';
+          btn.textContent = 'Pasar página y estampar sello';
+          btn.addEventListener('click', () => {
+            pages++;
+            playMusicBoxNote(380 + pages * 65, 1.0, 0.07);
+            if (vis.caption) vis.caption.textContent = `Páginas ${pages}/5`;
+            setWhisper('La tinta dorada fija un nuevo recuerdo en la página.');
+            vis.spawnSparks(220, 82, 16, 'gold');
+            if (pages >= 5) setTimeout(completeCurrentDay, 350);
+          });
+          box.appendChild(btn);
+        } else if (day === 18) {
+          inst.textContent = 'Día 18 • Desliza hasta el 100% para completar el eclipse:';
+          const vis = createRitualVisual(box, `
+            <circle cx="245" cy="82" r="36" stroke="#f0cf88" fill="rgba(230,199,133,0.22)"/>
+            <circle id="moon18" cx="145" cy="82" r="34" stroke="#ff3b5c" fill="rgba(139,13,36,0.78)"/>
+          `, 'Eclipse 0%');
+          const slider = document.createElement('input');
+          slider.type = 'range'; slider.min = '0'; slider.max = '100'; slider.value = '0';
+          slider.style.cssText = 'width:82%;max-width:340px;accent-color:#c91838;margin:10px 0;cursor:pointer;';
+          slider.addEventListener('input', () => {
+            const v = Number(slider.value);
+            vis.svg.querySelector('#moon18')?.setAttribute('cx', String(145 + v));
+            if (vis.caption) vis.caption.textContent = `Eclipse ${v}%`;
+            setWhisper('La penumbra y el halo dorado se acercan...');
+            if (v % 25 === 0) vis.spawnSparks(220, 82, 12, 'mixed');
+            if (v >= 99) {
+              vis.spawnSparks(220, 82, 32, 'mixed');
+              setTimeout(completeCurrentDay, 250);
+            }
+          });
+          box.appendChild(slider);
+        } else if (day === 19) {
+          inst.textContent = 'Día 19 • Encuentra los 4 pares de emblemas custodiados:';
+          const vis = createRitualVisual(box, `
+            <circle cx="220" cy="82" r="44" stroke="rgba(230,199,133,0.4)" stroke-dasharray="4 4"/>
+          `, 'Pares 0/4');
+          const keys = ['rose', 'bat', 'moon', 'key', 'rose', 'bat', 'moon', 'key'].sort(() => Math.random() - 0.5);
+          const grid = document.createElement('div');
+          grid.className = 'interactive-grid';
+          let picked = [];
+          let pairs = 0;
+          keys.forEach((k) => {
+            const tile = document.createElement('div');
+            tile.className = 'rune-tile';
+            tile.innerHTML = SVG_MOTIFS.astrolabe;
+            tile.addEventListener('click', () => {
+              if (tile.classList.contains('matched') || picked.some(p => p.el === tile) || picked.length >= 2) return;
+              tile.innerHTML = SVG_MOTIFS[k];
+              tile.classList.add('lit');
+              picked.push({ el: tile, k });
+              playMusicBoxNote(440, 0.65, 0.06);
+              if (picked.length === 2) {
+                if (picked[0].k === picked[1].k) {
+                  picked[0].el.classList.add('matched');
+                  picked[1].el.classList.add('matched');
+                  picked = [];
+                  pairs++;
+                  if (vis.caption) vis.caption.textContent = `Pares ${pairs}/4`;
+                  setWhisper('Un recuerdo gemelo ha sido reconocido.');
+                  vis.spawnSparks(220, 82, 18, 'mixed');
+                  if (pairs === 4) setTimeout(completeCurrentDay, 350);
+                } else {
+                  setTimeout(() => {
+                    picked.forEach(p => { p.el.innerHTML = SVG_MOTIFS.astrolabe; p.el.classList.remove('lit'); });
+                    picked = [];
+                  }, 600);
+                }
+              }
+            });
+            grid.appendChild(tile);
+          });
+          box.appendChild(grid);
+        } else if (day === 20) {
+          let locks = 0;
+          inst.textContent = 'Día 20 • Abre los 5 cerrojos de plata para liberar el vuelo:';
+          const vis = createRitualVisual(box, `
+            <rect x="165" y="34" width="110" height="96" rx="4" stroke="#e6c785"/>
+            <line id="doorL20" x1="202" y1="34" x2="202" y2="130" stroke="#f0cf88" style="transition:transform 0.35s;"/>
+            <line id="doorR20" x1="238" y1="34" x2="238" y2="130" stroke="#f0cf88" style="transition:transform 0.35s;"/>
+          `, 'Cerrojos 0/5');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-crimson';
+          btn.textContent = 'Girar cerrojo de plata';
+          btn.addEventListener('click', () => {
+            locks++;
+            playMusicBoxNote(400 + locks * 65, 1.0, 0.07);
+            const l = vis.svg.querySelector('#doorL20');
+            const r = vis.svg.querySelector('#doorR20');
+            if (l) l.style.transform = `translateX(-${locks * 6}px)`;
+            if (r) r.style.transform = `translateX(${locks * 6}px)`;
+            if (vis.caption) vis.caption.textContent = `Cerrojos ${locks}/5`;
+            setWhisper('Las hojas se entreabren dejando paso a la brisa.');
+            vis.spawnSparks(220, 82, 16, 'gold');
+            if (locks >= 5) setTimeout(completeCurrentDay, 350);
+          });
+          box.appendChild(btn);
+        } else if (day === 21) {
+          inst.textContent = 'Día 21 • Enciende las 7 llamas del solsticio de invierno:';
+          const vis = createRitualVisual(box, `
+            <circle cx="220" cy="82" r="46" stroke="#f0cf88" stroke-dasharray="4 4"/>
+          `, 'Llamas 0/7');
+          const grid = document.createElement('div');
+          grid.className = 'interactive-grid';
+          let count = 0;
+          for (let i = 0; i < 7; i++) {
+            const tile = document.createElement('div');
+            tile.className = 'rune-tile';
+            tile.innerHTML = SVG_MOTIFS.candelabra;
+            tile.addEventListener('click', () => {
+              if (tile.classList.contains('lit')) return;
+              tile.classList.add('lit');
+              count++;
+              playMusicBoxNote(380 + count * 52, 1.0, 0.07);
+              const ang = (i / 7) * Math.PI * 2 - Math.PI / 2;
+              const fx = 220 + Math.cos(ang) * 44;
+              const fy = 82 + Math.sin(ang) * 44;
+              const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+              c.setAttribute('cx', String(fx)); c.setAttribute('cy', String(fy));
+              c.setAttribute('r', '6'); c.setAttribute('fill', '#ff4d6d');
+              vis.svg.appendChild(c);
+              if (vis.caption) vis.caption.textContent = `Llamas ${count}/7`;
+              setWhisper('La luz del solsticio responde a cada llama.');
+              vis.spawnSparks(fx, fy, 15, 'mixed');
+              if (count === 7) setTimeout(completeCurrentDay, 350);
+            });
+            grid.appendChild(tile);
+          }
+          box.appendChild(grid);
+        } else if (day === 22) {
+          inst.textContent = 'Día 22 • Lleva el hilo carmesí al 100% para unir los extremos:';
+          const vis = createRitualVisual(box, `
+            <path id="thread22" d="M60 82 Q140 132 220 82 T380 82" stroke="#ff2e55" stroke-width="2.4"/>
+          `, 'Enlace 0%');
+          const slider = document.createElement('input');
+          slider.type = 'range'; slider.min = '0'; slider.max = '100'; slider.value = '0';
+          slider.style.cssText = 'width:82%;max-width:340px;accent-color:#c91838;margin:10px 0;cursor:pointer;';
+          slider.addEventListener('input', () => {
+            const v = Number(slider.value);
+            const amp = Math.max(0, 48 * (1 - v / 100));
+            vis.svg.querySelector('#thread22')?.setAttribute('d', `M60 82 Q140 ${82 + amp} 220 82 T380 82`);
+            if (vis.caption) vis.caption.textContent = `Enlace ${v}%`;
+            setWhisper('El hilo se tensa con firmeza sin romperse.');
+            if (v % 25 === 0) vis.spawnSparks(220, 82, 12, 'crimson');
+            if (v >= 99) {
+              vis.spawnSparks(220, 82, 32, 'mixed');
+              setTimeout(completeCurrentDay, 250);
+            }
+          });
+          box.appendChild(slider);
+        } else if (day === 23) {
+          inst.textContent = 'Día 23 • Consagra las 3 joyas del juramento en orden I, II y III:';
+          const vis = createRitualVisual(box, `
+            <polygon points="220,34 264,82 220,130 176,82" stroke="#f0cf88" fill="rgba(139,13,36,0.22)"/>
+          `, 'Joyas 0/3');
+          const grid = document.createElement('div');
+          grid.className = 'interactive-grid';
+          let expected = 1;
+          [3, 1, 2].forEach(num => {
+            const tile = document.createElement('div');
+            tile.className = 'rune-tile';
+            tile.innerHTML = `<span class="gothic-font">${toRoman(num)}</span>`;
+            tile.addEventListener('click', () => {
+              if (num === expected) {
+                tile.classList.add('lit');
+                playMusicBoxNote(440 + expected * 90, 1.1, 0.08);
+                if (vis.caption) vis.caption.textContent = `Joyas ${expected}/3`;
+                setWhisper(`Joya ${toRoman(num)} consagrada en el blasón.`);
+                vis.spawnSparks(220, 82, 18, 'gold');
+                expected++;
+                if (expected > 3) setTimeout(completeCurrentDay, 350);
+              } else {
+                expected = 1;
+                grid.querySelectorAll('.rune-tile').forEach(t => t.classList.remove('lit'));
+                setWhisper('Reinicia el orden sagrado desde I.');
+              }
+            });
+            grid.appendChild(tile);
+          });
+          box.appendChild(grid);
+        } else if (day === 24) {
+          let steps = 0;
+          inst.textContent = 'Día 24 • Marca los 6 compases del vals de Nochebuena:';
+          const vis = createRitualVisual(box, `
+            <path d="M110 20 V48 M220 16 V48 M330 20 V48" stroke="#c5a059"/>
+            <g class="waltz-couple">
+              <circle cx="208" cy="84" r="10" stroke="#f0cf88" fill="rgba(139,13,36,0.4)"/>
+              <circle cx="232" cy="84" r="10" stroke="#e6c785" fill="rgba(212,175,55,0.22)"/>
+            </g>
+          `, 'Compás 0/6');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-crimson';
+          btn.textContent = 'Guiar compás de vals';
+          btn.addEventListener('click', () => {
+            steps++;
+            playMusicBoxNote(392 + steps * 58, 1.1, 0.08);
+            if (vis.caption) vis.caption.textContent = `Compás ${steps}/6`;
+            setWhisper('Los candelabros acompañan cada giro de Nochebuena.');
+            vis.spawnSparks(220, 84, 18, 'mixed');
+            if (steps >= 6) setTimeout(completeCurrentDay, 350);
+          });
+          box.appendChild(btn);
+        } else {
+          let pulses = 0;
+          inst.textContent = 'Día 25 • Sella los 7 latidos del Juramento de Navidad:';
+          const vis = createRitualVisual(box, `
+            <circle cx="220" cy="82" r="46" stroke="#f0cf88"/>
+            <circle id="heart25" cx="220" cy="82" r="18" stroke="#ff3b5c" fill="rgba(201,24,56,0.45)" style="transform-origin:220px 82px;transition:transform 0.25s;"/>
+          `, 'Latidos 0/7');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-crimson';
+          btn.textContent = 'Consagrar latido de Navidad';
+          btn.addEventListener('click', () => {
+            pulses++;
+            playMusicBoxNote(440 + pulses * 55, 1.3, 0.08);
+            playVelvetPad(110 + pulses * 12, 2.0, 0.035);
+            const h = vis.svg.querySelector('#heart25');
+            if (h) h.style.transform = `scale(${1 + pulses * 0.07})`;
+            if (vis.caption) vis.caption.textContent = `Latidos ${pulses}/7`;
+            setWhisper('El juramento se eleva en esta vigésima quinta noche.');
+            vis.spawnSparks(220, 82, 22, 'mixed');
+            if (pulses >= 7) setTimeout(completeCurrentDay, 400);
+          });
+          box.appendChild(btn);
+        }
+      }
+
+      // Reproductor por noche
+      function setupMusicEmbed(item) {
+        const container = document.getElementById('customAudioEmbed');
+        container.innerHTML = '';
+        const url = (item.songUrl || '').trim();
+        const playBtn = document.getElementById('btnPlayDayMusic');
+
+        if (!url) {
+          playBtn.style.display = 'inline-flex';
+          return;
+        }
+
+        if (url.startsWith('data:audio') || url.match(/\.(mp3|wav|ogg|m4a)(\?.*)?$/i)) {
+          playBtn.style.display = 'none';
+          const audio = document.createElement('audio');
+          audio.controls = true;
+          audio.src = url;
+          audio.style.width = '100%';
+          audio.addEventListener('play', () => document.getElementById('vinylDisc').classList.add('spinning'));
+          audio.addEventListener('pause', () => document.getElementById('vinylDisc').classList.remove('spinning'));
+          container.appendChild(audio);
+        } else if (url.includes('spotify.com')) {
+          playBtn.style.display = 'none';
+          const embedUrl = url.replace('open.spotify.com/', 'open.spotify.com/embed/');
+          container.innerHTML = `<iframe style="border-radius:8px" src="${embedUrl}" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+        } else if (url.includes('youtube.com') || url.includes('youtu.be')) {
+          playBtn.style.display = 'none';
+          let vidId = '';
+          if (url.includes('v=')) vidId = url.split('v=')[1].split('&')[0];
+          else if (url.includes('youtu.be/')) vidId = url.split('youtu.be/')[1].split('?')[0];
+          if (vidId) {
+            container.innerHTML = `<iframe width="100%" height="165" style="border-radius:6px;border:1px solid var(--gold-dim);" src="https://www.youtube.com/embed/${vidId}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+          }
+        } else {
+          playBtn.style.display = 'inline-flex';
+        }
+      }
+
+      document.getElementById('btnPlayDayMusic').addEventListener('click', () => {
+        const disc = document.getElementById('vinylDisc');
+        const btn = document.getElementById('btnPlayDayMusic');
+        if (daySynthPlaying) {
+          stopDaySynth();
+        } else {
+          ensureAudioCtx();
+          const baseShift = 1 + ((activeDayNum % 5) * 0.06);
+          let step = 0;
+          const playStep = () => {
+            const item = GOTHIC_ARPEGGIO[step];
+            playMusicBoxNote(item.note * baseShift, 1.9, 0.075);
+            if (item.bass) playVelvetPad(item.bass * baseShift, 2.8, 0.032);
+            step = (step + 1) % GOTHIC_ARPEGGIO.length;
+          };
+          playStep();
+          daySynthTimer = setInterval(playStep, 720);
+          daySynthPlaying = true;
+          disc.classList.add('spinning');
+          btn.innerHTML = `<svg class="ui-icon" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></svg> Pausar`;
+        }
+      });
+
+      // Relicario Modal
+      document.getElementById('btnRelicario').addEventListener('click', () => {
+        const list = document.getElementById('relicList');
+        list.innerHTML = '';
+        if (state.completedDays.length === 0) {
+          list.innerHTML = '<p style="text-align:center;color:var(--text-muted);font-style:italic;">Aún no has custodiado ninguna reliquia. Completa una noche disponible para reclamar su promesa.</p>';
+        } else {
+          state.completedDays.slice().sort((a, b) => a - b).forEach(dNum => {
+            const d = state.days.find(x => x.day === dNum);
+            if (!d) return;
+            const row = document.createElement('div');
+            row.style.cssText = 'display:flex;align-items:center;gap:16px;padding:15px;border:1px solid var(--gold-dim);border-radius:6px;background:rgba(20,8,13,0.92);';
+            row.innerHTML = `
+              <div style="width:42px;height:42px;color:var(--gold-light);flex-shrink:0;">${SVG_MOTIFS[d.relicMotif] || SVG_MOTIFS.crown}</div>
+              <div>
+                <div class="gothic-font" style="color:var(--gold-light);font-size:1.02rem;">Noche ${toRoman(d.day)}: ${d.relicName}</div>
+                <div style="color:var(--text-main);font-size:1rem;">${d.reward}</div>
+              </div>
+            `;
+            list.appendChild(row);
+          });
+        }
+        document.getElementById('relicModal').classList.add('open');
+      });
+
+      // Modal Personalizar
+      function switchCustomTab(tab) {
+        const isGen = tab === 'general';
+        document.getElementById('panelGeneral').style.display = isGen ? 'block' : 'none';
+        document.getElementById('panelDays').style.display = isGen ? 'none' : 'block';
+        document.getElementById('tabGeneral').classList.toggle('active', isGen);
+        document.getElementById('tabDays').classList.toggle('active', !isGen);
+      }
+
+      function loadDayIntoEditor(dayNum) {
+        const d = state.days.find(x => x.day === Number(dayNum));
+        if (!d) return;
+        document.getElementById('editDayTitle').value = d.title || '';
+        document.getElementById('editDayLetter').value = d.letter || '';
+        document.getElementById('editDayImageUrl').value = d.imageUrl || '';
+        document.getElementById('editDaySongName').value = d.songName || '';
+        document.getElementById('editDaySongUrl').value = d.songUrl || '';
+        document.getElementById('editDayRelicName').value = d.relicName || '';
+        document.getElementById('editDayReward').value = d.reward || '';
+      }
+
+      function openCustomizeModal(initialTab = 'general', preselectDay = 1) {
+        document.getElementById('inpMainTitle').value = state.mainTitle;
+        document.getElementById('inpDedication').value = state.dedication;
+        document.getElementById('inpIntro').value = state.intro;
+        document.getElementById('inpSignature').value = state.signature;
+        document.getElementById('inpCurrentDay').value = state.currentDay;
+
+        const sel = document.getElementById('selectEditDay');
+        sel.innerHTML = '';
+        state.days.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d.day;
+          opt.textContent = `Noche ${d.day} — ${d.title}`;
+          sel.appendChild(opt);
+        });
+        const targetDay = Math.max(1, Math.min(25, Number(preselectDay) || 1));
+        sel.value = String(targetDay);
+        loadDayIntoEditor(targetDay);
+
+        switchCustomTab(initialTab);
+        document.getElementById('customModal').classList.add('open');
+      }
+
+      document.getElementById('btnCustomize').addEventListener('click', () => openCustomizeModal('general', 1));
+      document.getElementById('tabGeneral').addEventListener('click', () => switchCustomTab('general'));
+      document.getElementById('tabDays').addEventListener('click', () => switchCustomTab('days'));
+      document.getElementById('selectEditDay').addEventListener('change', (e) => loadDayIntoEditor(e.target.value));
+
+      document.getElementById('btnEditCurrentDay').addEventListener('click', () => {
+        clearOpeningTransition();
+        clearClosingTransition();
+        stopDaySynth();
+        clearRitualFx();
+        document.getElementById('dayModal').classList.remove('open');
+        openCustomizeModal('days', activeDayNum);
+      });
+
+      document.getElementById('editDayImageFile').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById('editDayImageUrl').value = reader.result;
+          showToast('Retrato cargado correctamente');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('editDayAudioFile').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById('editDaySongUrl').value = reader.result;
+          if (!document.getElementById('editDaySongName').value) {
+            document.getElementById('editDaySongName').value = file.name.replace(/\.[^/.]+$/, '');
+          }
+          showToast('Melodía cargada correctamente');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('btnSaveGeneral').addEventListener('click', () => {
+        state.mainTitle = document.getElementById('inpMainTitle').value.trim() || state.mainTitle;
+        state.dedication = document.getElementById('inpDedication').value.trim();
+        state.intro = document.getElementById('inpIntro').value.trim();
+        state.signature = document.getElementById('inpSignature').value.trim();
+        const dVal = parseInt(document.getElementById('inpCurrentDay').value, 10);
+        if (dVal >= 1 && dVal <= 25) state.currentDay = dVal;
+        saveState();
+        renderAll();
+        document.getElementById('customModal').classList.remove('open');
+        showToast('Portada y fecha guardadas');
+      });
+
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state = {
+          mainTitle: 'Nuestro Adviento Oscuro',
+          dedication: 'Para el amor que trasciende el tiempo',
+          intro: 'Cada noche de diciembre guarda un ritual distinto, un poema nacido en lo profundo del sentir y un detalle único pensado solo para ti.',
+          signature: 'Con devoción eterna, tuyo.',
+          currentDay: 3,
+          previewAll: false,
+          completedDays: [],
+          days: JSON.parse(JSON.stringify(DEFAULT_DAYS))
+        };
+        saveState();
+        renderAll();
+        document.getElementById('customModal').classList.remove('open');
+        showToast('Valores restaurados');
+      });
+
+      document.getElementById('btnPreview').addEventListener('click', () => {
+        state.previewAll = !state.previewAll;
+        renderAll();
+        showToast(state.previewAll ? 'Vista previa activada: todas las noches abiertas' : 'Modo de días restaurado');
+      });
+
+      document.getElementById('btnAmbient').addEventListener('click', toggleAmbientMusic);
+
+      document.getElementById('closeDayModal').addEventListener('click', () => {
+        playClosingTransition();
+      });
+
+      document.getElementById('closeRelicModal').addEventListener('click', () => {
+        document.getElementById('relicModal').classList.remove('open');
+      });
+
+      document.getElementById('closeCustomModal').addEventListener('click', () => {
+        document.getElementById('customModal').classList.remove('open');
+      });
+
+      // Partículas ambientales de pétalos carmesí y oro envejecido
+      function initParticles() {
+        const canvas = document.getElementById('particlesCanvas');
+        const ctx = canvas.getContext('2d');
+        let w = (canvas.width = window.innerWidth);
+        let h = (canvas.height = window.innerHeight);
+        window.addEventListener('resize', () => {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        });
+
+        const particles = Array.from({ length: 42 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: Math.random() * 4 + 2,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: Math.random() * 0.65 + 0.2,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.03,
+          isGold: Math.random() > 0.6
+        }));
+
+        function animate() {
+          ctx.clearRect(0, 0, w, h);
+          particles.forEach(p => {
+            p.x += p.vx + Math.sin(p.angle) * 0.25;
+            p.y += p.vy;
+            p.angle += p.spin;
+            if (p.y > h + 12) { p.y = -12; p.x = Math.random() * w; }
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            if (p.isGold) {
+              ctx.fillStyle = 'rgba(197, 160, 89, 0.42)';
+              ctx.beginPath();
+              ctx.moveTo(0, -p.size);
+              ctx.lineTo(p.size * 0.6, 0);
+              ctx.lineTo(0, p.size);
+              ctx.lineTo(-p.size * 0.6, 0);
+              ctx.closePath();
+              ctx.fill();
+            } else {
+              ctx.fillStyle = 'rgba(155, 14, 40, 0.48)';
+              ctx.beginPath();
+              ctx.ellipse(0, 0, p.size * 1.2, p.size * 0.65, 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          });
+          requestAnimationFrame(animate);
+        }
+        animate();
+      }
+
+      loadState();
+      renderAll();
+      initParticles();
+    })();
+  </script>
+</body>
+</html>
+```
